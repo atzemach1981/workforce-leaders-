@@ -1,0 +1,945 @@
+.gitignore
+  s_7617f26f9b8209::t_c92eaf7f748c15 1
+HANDOFF.md
+  s_c02eac0835a77a::t_03a5803075e38e 1-26
+assets/leaders.js
+  s_7617f26f9b8209::t_38a0c80041539a 1-2
+assets/nominate-config.js
+  s_c02eac0835a77a::t_cf9a3834684f5a 1-5
+assets/site.css
+  s_7617f26f9b8209::t_f63102f40ef4d1 1-660
+assets/site.js
+  s_7617f26f9b8209::t_72b99b7298fb55 1-436
+category/aiops.html
+  s_7617f26f9b8209::t_9bee7ab3d09d61 1-94
+category/global.html
+  s_7617f26f9b8209::t_f56073b9bf51b3 1-94
+category/rising.html
+  s_7617f26f9b8209::t_9e8c246fc73e6a 1-94
+category/watchlist.html
+  s_7617f26f9b8209::t_b52108c5642bcb 1-94
+index.html
+  s_7617f26f9b8209::t_0086fa8a7d9877 1-96
+leader/abdalla-nasr.html
+  s_7617f26f9b8209::t_cfc3dd6dc6eb94 1-88
+leader/abdulaziz-al-mathkoor.html
+  s_7617f26f9b8209::t_cc06ec70ffad5f 1-88
+leader/abdulaziz-alshehri.html
+  s_7617f26f9b8209::t_ae98bba146381d 1-88
+leader/abhishek-kumar.html
+  s_7617f26f9b8209::t_6a8e2af5e61e41 1-88
+leader/adam-a-moore.html
+  s_7617f26f9b8209::t_f5beabb22d1ab4 1-88
+leader/agnes-park.html
+  s_7617f26f9b8209::t_995592aa723ffc 1-88
+leader/ahmad-al-hammad.html
+  s_7617f26f9b8209::t_71fb239a9f6e4b 1-88
+leader/ahmed-embaby.html
+  s_7617f26f9b8209::t_4aedecca9014d7 1-88
+leader/ahmed-warraich.html
+  s_7617f26f9b8209::t_0ee6dbcef1e22f 1-88
+leader/ajeta-sinha.html
+  s_7617f26f9b8209::t_441c7f52470a57 1-88
+leader/alexandra-feig.html
+  s_7617f26f9b8209::t_ca5c6d41bcfeee 1-88
+leader/ali-abuhaliqa.html
+  s_7617f26f9b8209::t_0ca91930935b07 1-88
+leader/alla-mezhvinsky.html
+  s_7617f26f9b8209::t_5c453aca6dbcc9 1-88
+leader/allan-ko.html
+  s_7617f26f9b8209::t_4257ff2e71e585 1-88
+leader/aly-fadil.html
+  s_7617f26f9b8209::t_a8a5bf9cc375ce 1-88
+leader/amanda-hughes.html
+  s_7617f26f9b8209::t_a26babd623fc34 1-88
+leader/amanda-jane-capon.html
+  s_7617f26f9b8209::t_ed9fa93238a096 1-88
+leader/amanda-rajkumar.html
+  s_7617f26f9b8209::t_38f1fb237ffc88 1-88
+leader/amar-nathwani.html
+  s_7617f26f9b8209::t_b706582c3a8d28 1-88
+leader/ammar-madani.html
+  s_7617f26f9b8209::t_1500df6ada2027 1-88
+leader/amy-orem.html
+  s_7617f26f9b8209::t_09bf98b61c7b35 1-88
+leader/ana-jarque.html
+  s_7617f26f9b8209::t_86bef4c56691ab 1-88
+leader/ana-ruano-yip.html
+  s_7617f26f9b8209::t_9a20c9b49234bb 1-88
+leader/anat-keidar.html
+  s_7617f26f9b8209::t_6dcf29d383366a 1-88
+leader/anders-johansen.html
+  s_7617f26f9b8209::t_7438f87b171655 1-88
+leader/andre-do-val.html
+  s_7617f26f9b8209::t_9455597b77a4ce 1-88
+leader/andre-heinz.html
+  s_7617f26f9b8209::t_a897d235ba4190 1-88
+leader/andrea-girke.html
+  s_7617f26f9b8209::t_9c9d5c5f6e01e3 1-88
+leader/andrea-mcgowan.html
+  s_7617f26f9b8209::t_2d690fd0ac4407 1-88
+leader/andreas-hettwer.html
+  s_7617f26f9b8209::t_bd4356ba81075e 1-88
+leader/andres-mercado.html
+  s_7617f26f9b8209::t_76ee2ae744a8bb 1-88
+leader/andrew-ewing.html
+  s_7617f26f9b8209::t_1146e128524f2c 1-88
+leader/andrew-weaver.html
+  s_7617f26f9b8209::t_2a13b26c0f98ad 1-88
+leader/angela-silva.html
+  s_7617f26f9b8209::t_1ded7cf7edb56d 1-88
+leader/anita-graham.html
+  s_7617f26f9b8209::t_eaa6eeb2839f44 1-88
+leader/anju-abel.html
+  s_7617f26f9b8209::t_6a8e5320722b3e 1-88
+leader/anna-sharkey.html
+  s_7617f26f9b8209::t_1a9b68dad74d7f 1-88
+leader/anna-skelton.html
+  s_7617f26f9b8209::t_2729dcb1313933 1-88
+leader/anne-pearce.html
+  s_7617f26f9b8209::t_4f144adc3e7f79 1-88
+leader/anne-tosky.html
+  s_7617f26f9b8209::t_f21f5e7e46130a 1-88
+leader/anthony-donnarumma.html
+  s_7617f26f9b8209::t_f9d18bbcd420fa 1-88
+leader/anu-pires.html
+  s_7617f26f9b8209::t_0c0c42bd37a119 1-88
+leader/anuradha-rai.html
+  s_7617f26f9b8209::t_f41023177ae142 1-88
+leader/april-tomlinson.html
+  s_7617f26f9b8209::t_c75669b0a81697 1-88
+leader/armando-martins.html
+  s_7617f26f9b8209::t_a0a7aeea6bb087 1-88
+leader/arnnon-geshuri.html
+  s_7617f26f9b8209::t_8007540bcd8aa3 1-88
+leader/arvind-kc.html
+  s_7617f26f9b8209::t_6fd11b2cb15909 1-88
+leader/ashley-boots.html
+  s_7617f26f9b8209::t_95ae030d6b81ca 1-88
+leader/aurakanda-attavipach.html
+  s_7617f26f9b8209::t_dec4ef7fe67d65 1-88
+leader/aurelien-givert.html
+  s_7617f26f9b8209::t_945d5c81678644 1-88
+leader/avani-solanki-prabhakar.html
+  s_7617f26f9b8209::t_c3dd7529fc3fb4 1-88
+leader/aviv-yonas.html
+  s_7617f26f9b8209::t_de8096f2c175f8 1-88
+leader/avivit-klein.html
+  s_7617f26f9b8209::t_412e7aa9b41135 1-88
+leader/ayelet-sapir.html
+  s_7617f26f9b8209::t_0bda441e0442d0 1-88
+leader/aylwin-pang.html
+  s_7617f26f9b8209::t_6d1b0f331279e8 1-88
+leader/azzah-alsharhan.html
+  s_7617f26f9b8209::t_75cadaf17ae1bf 1-88
+leader/bandar-aldahash.html
+  s_7617f26f9b8209::t_fff706905cd22d 1-88
+leader/ben-thakur.html
+  s_7617f26f9b8209::t_64ed8476110d9e 1-88
+leader/beth-galetti.html
+  s_7617f26f9b8209::t_3782d7fdcd8739 1-88
+leader/betul-yalcin-emlek.html
+  s_7617f26f9b8209::t_c3102c90e59308 1-88
+leader/brandon-sammut.html
+  s_7617f26f9b8209::t_4fc3b8b03c4374 1-88
+leader/brendan-foody.html
+  s_7617f26f9b8209::t_8b1d1ff6f69d95 1-88
+leader/brett-klinker.html
+  s_7617f26f9b8209::t_5c9fe48f3e0fb4 1-88
+leader/brian-cannon.html
+  s_7617f26f9b8209::t_83598ec8cbbef8 1-88
+leader/brian-hamilton.html
+  s_7617f26f9b8209::t_221291b68cf2a4 1-88
+leader/bruna-nardini.html
+  s_7617f26f9b8209::t_c8797e8fd23935 1-88
+leader/bruno-filipe-goncalves-bueno.html
+  s_7617f26f9b8209::t_aa5f00b3afe971 1-88
+leader/bryan-lim.html
+  s_7617f26f9b8209::t_02227fac01dca1 1-88
+leader/carla-ochoa.html
+  s_7617f26f9b8209::t_e21114ce0bca8e 1-88
+leader/carmit-shiffer.html
+  s_7617f26f9b8209::t_df0f05b8bde1a3 1-88
+leader/carol-mackinlay.html
+  s_7617f26f9b8209::t_bf2351783b3b31 1-88
+leader/carrie-mcdowell.html
+  s_7617f26f9b8209::t_1a9b5a63dc12d4 1-88
+leader/cary-grace.html
+  s_7617f26f9b8209::t_44e22d4463d9f8 1-88
+leader/catarina-abrantes.html
+  s_7617f26f9b8209::t_7cd8282b62c230 1-88
+leader/cathy-penrod.html
+  s_7617f26f9b8209::t_504942384adb52 1-88
+leader/cathy-peterman.html
+  s_7617f26f9b8209::t_8bc3e5f7845a94 1-88
+leader/charlie-grant.html
+  s_7617f26f9b8209::t_e4927f47d2b9ff 1-88
+leader/charlotte-eaton.html
+  s_7617f26f9b8209::t_193b5acec242cb 1-88
+leader/charlotte-ward.html
+  s_7617f26f9b8209::t_5a99c6d9f8f085 1-88
+leader/charmaine-higgins.html
+  s_7617f26f9b8209::t_3e0e166dd330f6 1-88
+leader/cheri-vander-moren.html
+  s_7617f26f9b8209::t_1d980810a48e25 1-88
+leader/chris-friedl.html
+  s_7617f26f9b8209::t_f1190b9eeee564 1-88
+leader/chris-hyams.html
+  s_7617f26f9b8209::t_fdc4d92faf5927 1-88
+leader/chris-middlemass.html
+  s_7617f26f9b8209::t_ee3e64bb787b87 1-88
+leader/christiane-berlinck.html
+  s_7617f26f9b8209::t_12fed06775c63a 1-88
+leader/christine-stasi.html
+  s_7617f26f9b8209::t_58935f7d8dbaf7 1-88
+leader/christy-pambianchi.html
+  s_7617f26f9b8209::t_f5f6f7a733181d 1-88
+leader/cindy-ballard.html
+  s_7617f26f9b8209::t_f7679970941f62 1-88
+leader/cinthia-lopez.html
+  s_7617f26f9b8209::t_65dae86412847c 1-88
+leader/claire-jepras.html
+  s_7617f26f9b8209::t_6d6b485e77bd7e 1-88
+leader/claire-marsh.html
+  s_7617f26f9b8209::t_2aded8a30f872d 1-88
+leader/claudia-ramos.html
+  s_7617f26f9b8209::t_c823368f1b4679 1-88
+leader/claudia-wu.html
+  s_7617f26f9b8209::t_7210d4d200a363 1-88
+leader/claudio-peragallo.html
+  s_7617f26f9b8209::t_56dd38b4029beb 1-88
+leader/clemmie-smith.html
+  s_7617f26f9b8209::t_8cfad42a96579a 1-88
+leader/colin-keeley.html
+  s_7617f26f9b8209::t_76526bc986ffb8 1-88
+leader/colleen-harris.html
+  s_7617f26f9b8209::t_0897cde2e942f0 1-88
+leader/corinna-refsgaard.html
+  s_7617f26f9b8209::t_2488a3a8d6a1b0 1-88
+leader/dafna-lipowicz.html
+  s_7617f26f9b8209::t_85103cda282191 1-88
+leader/dan-shaw.html
+  s_7617f26f9b8209::t_e27720ac9563f3 1-88
+leader/dana-matalon-goren.html
+  s_7617f26f9b8209::t_83b59e276a0759 1-88
+leader/dana-shahar.html
+  s_7617f26f9b8209::t_f4d27e40874899 1-88
+leader/daniel-ward.html
+  s_7617f26f9b8209::t_5ffe032abebdf9 1-88
+leader/danielle-harmer.html
+  s_7617f26f9b8209::t_9e61cbd83f8b07 1-88
+leader/dave-williams.html
+  s_7617f26f9b8209::t_f8dbbc2248d1e4 1-88
+leader/david-churchill.html
+  s_7617f26f9b8209::t_e8d68ab64fb89e 1-88
+leader/deborah-l-augustus.html
+  s_7617f26f9b8209::t_f398277338ebaf 1-88
+leader/deena-amorelli.html
+  s_7617f26f9b8209::t_62251d7e9d6ed1 1-88
+leader/dene-matchett.html
+  s_7617f26f9b8209::t_f73918e9fd31a0 1-88
+leader/dianah-alabduljabbar.html
+  s_7617f26f9b8209::t_956b1923646025 1-88
+leader/diane-johnson-may.html
+  s_7617f26f9b8209::t_ab83ef823f5815 1-88
+leader/diego-solveira.html
+  s_7617f26f9b8209::t_2dd10111b73c54 1-88
+leader/dikla-yuval.html
+  s_7617f26f9b8209::t_70ff45a4a791d3 1-88
+leader/dj-casto.html
+  s_7617f26f9b8209::t_e717de0e904afc 1-88
+leader/donna-morris.html
+  s_7617f26f9b8209::t_4a9f8a2ae3a672 1-88
+leader/dudi-arisandi.html
+  s_7617f26f9b8209::t_87a6e20cc14082 1-88
+leader/dylan-connolly.html
+  s_7617f26f9b8209::t_2b45a1aab188e9 1-88
+leader/einat-leham-livnat.html
+  s_7617f26f9b8209::t_33f66f6ec688ef 1-88
+leader/elisabetta-caldera.html
+  s_7617f26f9b8209::t_cd2162afbad7ca 1-88
+leader/ellie-desveaux.html
+  s_7617f26f9b8209::t_d6cda48e86d7b9 1-88
+leader/emma-baillie.html
+  s_7617f26f9b8209::t_bbd0860c3a1c68 1-88
+leader/ergul-hemmingsen.html
+  s_7617f26f9b8209::t_e5e19c9ff48f6c 1-88
+leader/erik-molina.html
+  s_7617f26f9b8209::t_df40af07b252f6 1-88
+leader/erin-shwiff.html
+  s_7617f26f9b8209::t_d5d727279f18b9 1-88
+leader/estelle-hollingsworth.html
+  s_7617f26f9b8209::t_4f3ddbd7d4167a 1-88
+leader/eynat-guez.html
+  s_7617f26f9b8209::t_684d72b87706cc 1-88
+leader/fabio-busato-osorio.html
+  s_7617f26f9b8209::t_0166182452ea03 1-88
+leader/fahad-annassar.html
+  s_7617f26f9b8209::t_820249acb11d09 1-88
+leader/fara-siddiqi.html
+  s_7617f26f9b8209::t_d07a12c6e9de35 1-88
+leader/fatma-ashkanani.html
+  s_7617f26f9b8209::t_e6e36dac115d94 1-88
+leader/fayez-nathoo.html
+  s_7617f26f9b8209::t_508dcc56f3a1a3 1-88
+leader/felipe-montoya.html
+  s_7617f26f9b8209::t_75cb7e30b89207 1-88
+leader/fiona-cicconi.html
+  s_7617f26f9b8209::t_b0b35f3833fc5e 1-88
+leader/francisco-jose-poggi.html
+  s_7617f26f9b8209::t_8f4dbe59b3b0f0 1-88
+leader/frederic-patitucci.html
+  s_7617f26f9b8209::t_442763f67806de 1-88
+leader/gabrielle-rodman.html
+  s_7617f26f9b8209::t_bb2701679707cc 1-88
+leader/gayatri-devgan.html
+  s_7617f26f9b8209::t_79bae11b425413 1-88
+leader/genevieve-owens.html
+  s_7617f26f9b8209::t_89195c7ef0d8d1 1-88
+leader/ger-doyle.html
+  s_7617f26f9b8209::t_4ccfd845acb4da 1-88
+leader/gili-brudno.html
+  s_7617f26f9b8209::t_809ee8c75c92e6 1-88
+leader/gili-groner.html
+  s_7617f26f9b8209::t_b3603d2b7529c9 1-88
+leader/gilles-tanneur.html
+  s_7617f26f9b8209::t_b7cbd0808169d4 1-88
+leader/girish-ganesan.html
+  s_7617f26f9b8209::t_9852c3fc39992c 1-88
+leader/gopal-gopalsamy.html
+  s_7617f26f9b8209::t_be4700e037d494 1-88
+leader/graham-de-guise.html
+  s_7617f26f9b8209::t_0b30b507c7d674 1-88
+leader/greg-henkel.html
+  s_7617f26f9b8209::t_0603abace3fa7b 1-88
+leader/gursheen-kaur.html
+  s_7617f26f9b8209::t_6ab9f8a2ae1c29 1-88
+leader/gustavo-oliva.html
+  s_7617f26f9b8209::t_4d4b7f20c596fa 1-88
+leader/guy-langenburg.html
+  s_7617f26f9b8209::t_f1a5ab7ea1ed6b 1-88
+leader/hadar-vaturi.html
+  s_7617f26f9b8209::t_a3b593987859de 1-88
+leader/hani-alahdal.html
+  s_7617f26f9b8209::t_8a68c3da61c921 1-88
+leader/hannah-pritchett.html
+  s_7617f26f9b8209::t_d97f331348a628 1-88
+leader/hayden-brown.html
+  s_7617f26f9b8209::t_62d0d21c125738 1-88
+leader/hayley-tatum.html
+  s_7617f26f9b8209::t_1b71dd1c6bc9cf 1-88
+leader/heather-gille.html
+  s_7617f26f9b8209::t_86800a70dd1dd7 1-88
+leader/heather-saville-gupta.html
+  s_7617f26f9b8209::t_1dc3a41c94152b 1-88
+leader/helen-pericleous.html
+  s_7617f26f9b8209::t_31c8ab140b48aa 1-88
+leader/helen-stefan-moreau.html
+  s_7617f26f9b8209::t_8ef77b844ffccf 1-88
+leader/helene-bouffard.html
+  s_7617f26f9b8209::t_c9b2bccaa29315 1-88
+leader/helle-bach.html
+  s_7617f26f9b8209::t_89f8c7c7250c71 1-88
+leader/hend-mahmood.html
+  s_7617f26f9b8209::t_dcd233d1d177a5 1-88
+leader/henriette-ellekrog.html
+  s_7617f26f9b8209::t_6cad1d1487cfd9 1-88
+leader/hernan-scotti.html
+  s_7617f26f9b8209::t_931a984c467854 1-88
+leader/hila-harkov.html
+  s_7617f26f9b8209::t_a07167e5e5e896 1-88
+leader/hiromi-tazaki.html
+  s_7617f26f9b8209::t_4b2fab2b643bee 1-88
+leader/ingrid-berg.html
+  s_7617f26f9b8209::t_dcab85858fdde3 1-88
+leader/ira-bindra.html
+  s_7617f26f9b8209::t_e5c76620a54750 1-88
+leader/isabel-martinelli.html
+  s_7617f26f9b8209::t_65b1455617c64a 1-88
+leader/ivan-naranjo.html
+  s_7617f26f9b8209::t_eb4b10412dcfc0 1-88
+leader/ivory-harris.html
+  s_7617f26f9b8209::t_4be372b5cc9791 1-88
+leader/jacob-jacob.html
+  s_7617f26f9b8209::t_82ce83870ec4cd 1-88
+leader/jacqueline-williams-roll.html
+  s_7617f26f9b8209::t_849219f36d7fc9 1-88
+leader/jacqui-canney.html
+  s_7617f26f9b8209::t_e6c7f599aac897 1-88
+leader/jake-galbraith.html
+  s_7617f26f9b8209::t_52c2064a0eb395 1-88
+leader/jamie-tedford.html
+  s_7617f26f9b8209::t_ce96bc7981f600 1-88
+leader/jane-kennedy.html
+  s_7617f26f9b8209::t_d1fd10b3ecbb83 1-88
+leader/jane-thomas.html
+  s_7617f26f9b8209::t_8cfcdc950c8b2b 1-88
+leader/janelle-gale.html
+  s_7617f26f9b8209::t_93f296db63cd67 1-88
+leader/janette-marx.html
+  s_7617f26f9b8209::t_50d25a60f68304 1-88
+leader/jay-alvather.html
+  s_7617f26f9b8209::t_dd0ee2e8787cef 1-88
+leader/jeanna-tallberg.html
+  s_7617f26f9b8209::t_7e9111b178c590 1-88
+leader/jenn-dion.html
+  s_7617f26f9b8209::t_a97f477662992a 1-88
+leader/jennie-rogerson.html
+  s_7617f26f9b8209::t_413572adcd59bc 1-88
+leader/jennifer-reilly.html
+  s_7617f26f9b8209::t_46ddd93eba5b49 1-88
+leader/jenny-molyneaux.html
+  s_7617f26f9b8209::t_6f5a5cc0633884 1-88
+leader/jessica-collingwood.html
+  s_7617f26f9b8209::t_e73a946c54dbb7 1-88
+leader/jessica-jurica.html
+  s_7617f26f9b8209::t_79c26a7a2bf6f3 1-88
+leader/jevan-soo-lenox.html
+  s_7617f26f9b8209::t_5060a7282d6711 1-88
+leader/jihoon-heo.html
+  s_7617f26f9b8209::t_f861f2e65df815 1-88
+leader/jill-larsen.html
+  s_7617f26f9b8209::t_8a955beba0ce5c 1-88
+leader/jim-ogorman.html
+  s_7617f26f9b8209::t_30be1bff0bda0e 1-88
+leader/jim-redmond.html
+  s_7617f26f9b8209::t_1f0c2b55ea100b 1-88
+leader/jo-butler.html
+  s_7617f26f9b8209::t_a6d76f649aee3d 1-88
+leader/joanna-kmiec.html
+  s_7617f26f9b8209::t_3688623890c76c 1-88
+leader/joao-cabral.html
+  s_7617f26f9b8209::t_64d0f8f6d50dd2 1-88
+leader/joel-kammeyer.html
+  s_7617f26f9b8209::t_a9474a3b183e71 1-88
+leader/john-chu.html
+  s_7617f26f9b8209::t_0173a234b57eb2 1-88
+leader/john-keenan.html
+  s_7617f26f9b8209::t_3a122f9a0ccbe9 1-88
+leader/jon-dawson.html
+  s_7617f26f9b8209::t_1175ccc9ab1529 1-88
+leader/jonas-prising.html
+  s_7617f26f9b8209::t_7914f89382ff45 1-88
+leader/jonathan-german-del-rio.html
+  s_7617f26f9b8209::t_2cbc976d54383a 1-88
+leader/jorge-villadiego.html
+  s_7617f26f9b8209::t_c79d5c18b4331d 1-88
+leader/josh-bersin.html
+  s_7617f26f9b8209::t_2c553da4558bbc 1-88
+leader/josh-perkes.html
+  s_7617f26f9b8209::t_66dbae5a8c0b2e 1-88
+leader/josh-reeves.html
+  s_7617f26f9b8209::t_052ef546aa9f71 1-88
+leader/juan-urdiales.html
+  s_7617f26f9b8209::t_913da3c0607467 1-88
+leader/juliana-fraletti.html
+  s_7617f26f9b8209::t_7a94cc9ea7ae3c 1-88
+leader/juliana-rodrigues.html
+  s_7617f26f9b8209::t_b0e3c8a1770b74 1-88
+leader/julie-sweet.html
+  s_7617f26f9b8209::t_02d5291e94b95c 1-88
+leader/justin-christian.html
+  s_7617f26f9b8209::t_56eddcb2ede38b 1-88
+leader/kanwal-jeet-singh-bakshi.html
+  s_7617f26f9b8209::t_1f20884f0bd5eb 1-88
+leader/karan-bajwa.html
+  s_7617f26f9b8209::t_888e8fb7d9ae81 1-88
+leader/karen-ben-alta.html
+  s_7617f26f9b8209::t_e271fbeea78e0b 1-88
+leader/karin-ophir-zimet.html
+  s_7617f26f9b8209::t_3fd9e86781b813 1-88
+leader/karlo-mondragon.html
+  s_7617f26f9b8209::t_82559a71b95dff 1-88
+leader/kate-aitken.html
+  s_7617f26f9b8209::t_fc5c2d67aca457 1-88
+leader/kate-seljeflot.html
+  s_7617f26f9b8209::t_064e072b70c9f9 1-88
+leader/kathryn-van-der-merwe.html
+  s_7617f26f9b8209::t_05dee3766f50ab 1-88
+leader/katie-obi.html
+  s_7617f26f9b8209::t_7d5ca77a519a23 1-88
+leader/katy-shields.html
+  s_7617f26f9b8209::t_150b651d3373cc 1-88
+leader/kelly-jones.html
+  s_7617f26f9b8209::t_107ad7e3779896 1-88
+leader/kenji-porter.html
+  s_7617f26f9b8209::t_a0680ce17508e5 1-88
+leader/kerri-o-neill.html
+  s_7617f26f9b8209::t_b49e109f141a16 1-88
+leader/kerry-kiley.html
+  s_7617f26f9b8209::t_c96433ac9f005f 1-88
+leader/khadija-ben-hammada.html
+  s_7617f26f9b8209::t_0f2b6b2133bee5 1-88
+leader/khalid-ahmad-ahli.html
+  s_7617f26f9b8209::t_40b1f42eee24c0 1-88
+leader/khalid-ahmed-mengash.html
+  s_7617f26f9b8209::t_dda8c1bc6c8851 1-88
+leader/kim-skornik.html
+  s_7617f26f9b8209::t_8c188e16571fa6 1-88
+leader/kimberly-reeves.html
+  s_7617f26f9b8209::t_418b10c378646b 1-88
+leader/kirsten-tolfree-dart.html
+  s_7617f26f9b8209::t_f99cecfced7a55 1-88
+leader/kristen-mussman.html
+  s_7617f26f9b8209::t_8e067dc6347312 1-88
+leader/kristen-pressner.html
+  s_7617f26f9b8209::t_df385fde331eee 1-88
+leader/kristin-hughes-devlin.html
+  s_7617f26f9b8209::t_3d09132f146a41 1-88
+leader/laura-jones.html
+  s_7617f26f9b8209::t_372971f92b6286 1-88
+leader/leena-nair.html
+  s_7617f26f9b8209::t_ca2d2f5dbb2d85 1-88
+leader/leidy-quintero.html
+  s_7617f26f9b8209::t_43514bac5c19f1 1-88
+leader/leigh-dobbs.html
+  s_7617f26f9b8209::t_9ea23b66322f9d 1-88
+leader/leslie-snavely.html
+  s_7617f26f9b8209::t_5a91d4a21c5f18 1-88
+leader/leticia-leao.html
+  s_7617f26f9b8209::t_1ea0fe309b9309 1-88
+leader/levett-washington.html
+  s_7617f26f9b8209::t_6502d6c0b0820c 1-88
+leader/liat-dvir.html
+  s_7617f26f9b8209::t_43e0ba0636f44f 1-88
+leader/liat-nachmani.html
+  s_7617f26f9b8209::t_557565a00680b6 1-88
+leader/liat-shahar.html
+  s_7617f26f9b8209::t_387a3f5f624c79 1-88
+leader/lillian-chen.html
+  s_7617f26f9b8209::t_905bab5fc620e9 1-88
+leader/lior-moyal.html
+  s_7617f26f9b8209::t_aed1e9beb8cc7d 1-88
+leader/liora-katz.html
+  s_7617f26f9b8209::t_034a32725b4ce1 1-88
+leader/lisa-chang.html
+  s_7617f26f9b8209::t_8427a24c99a45c 1-88
+leader/lohit-bhatia.html
+  s_7617f26f9b8209::t_a1a4a897e1da57 1-88
+leader/lois-heo.html
+  s_7617f26f9b8209::t_3b3eb7ca2afdb2 1-88
+leader/louise-dodd.html
+  s_7617f26f9b8209::t_3da57572f809cb 1-88
+leader/lucinda-gemmell.html
+  s_7617f26f9b8209::t_ba681ac3ed2ed0 1-88
+leader/luigi-perazza-martins.html
+  s_7617f26f9b8209::t_7e94c09e6292bc 1-88
+leader/luis-bernardo-silva.html
+  s_7617f26f9b8209::t_d6f86853d5e606 1-88
+leader/mahfuz-ahmed.html
+  s_7617f26f9b8209::t_6d39fd39ac011a 1-88
+leader/mai-lan-nguyen.html
+  s_7617f26f9b8209::t_9f8b65547f1664 1-88
+leader/mairead-nayager.html
+  s_7617f26f9b8209::t_1560f9ab4dcffd 1-88
+leader/majid-almegil.html
+  s_7617f26f9b8209::t_a82cefce1d35dd 1-88
+leader/mara-zavagno.html
+  s_7617f26f9b8209::t_c03fcbbf814e13 1-88
+leader/maria-kokkinou.html
+  s_7617f26f9b8209::t_2a493a9a0c1f29 1-88
+leader/maria-lundell.html
+  s_7617f26f9b8209::t_3bbd84d1db0e58 1-88
+leader/mariana-albino.html
+  s_7617f26f9b8209::t_b618f7baf9b22e 1-88
+leader/marianne-bie-frydendahl.html
+  s_7617f26f9b8209::t_dd1c5f317664df 1-88
+leader/marissa-geist.html
+  s_7617f26f9b8209::t_685d0ba6d53b73 1-88
+leader/mark-miller.html
+  s_7617f26f9b8209::t_1e862813d8aa5a 1-88
+leader/markos-koumaditis.html
+  s_7617f26f9b8209::t_21a686cc0b91a2 1-88
+leader/maruf-ahmed.html
+  s_7617f26f9b8209::t_70805026733ca4 1-88
+leader/marwa-al-kharusi.html
+  s_7617f26f9b8209::t_66c449caea551c 1-88
+leader/maryanne-caughey.html
+  s_7617f26f9b8209::t_b1ab685b97f11e 1-88
+leader/mathias-cedervall-timell.html
+  s_7617f26f9b8209::t_9a97ba51e51af8 1-88
+leader/mathilde-callede.html
+  s_7617f26f9b8209::t_5bb358949a4633 1-88
+leader/matt-barrie.html
+  s_7617f26f9b8209::t_ab08866881dc9e 1-88
+leader/matt-price.html
+  s_7617f26f9b8209::t_d1413d1d445813 1-88
+leader/matt-walter.html
+  s_7617f26f9b8209::t_62532cfe1d830b 1-88
+leader/matthew-breitfelder.html
+  s_7617f26f9b8209::t_d93f3f0bbf7450 1-88
+leader/maurice-benz.html
+  s_7617f26f9b8209::t_dc95f393e6240e 1-88
+leader/max-baillon.html
+  s_7617f26f9b8209::t_cc094a48d3d032 1-88
+leader/maya-green.html
+  s_7617f26f9b8209::t_da97ebb7a2a02b 1-88
+leader/meaghan-davis.html
+  s_7617f26f9b8209::t_9134f8b11d8414 1-88
+leader/meghna-punhani.html
+  s_7617f26f9b8209::t_1a1efccbe203f7 1-88
+leader/meghna-singh.html
+  s_7617f26f9b8209::t_2f713fae26ffd7 1-88
+leader/melissa-cashill.html
+  s_7617f26f9b8209::t_d275de53449baa 1-88
+leader/mette-lykke-nielsen.html
+  s_7617f26f9b8209::t_8c814097b23dd8 1-88
+leader/micha-kaufman.html
+  s_7617f26f9b8209::t_0768e8c8f3157d 1-88
+leader/michal-shavit.html
+  s_7617f26f9b8209::t_d3a61aecd9d3d0 1-88
+leader/michelle-boothroyd.html
+  s_7617f26f9b8209::t_24b8621c2e1ea0 1-88
+leader/michelle-orourke.html
+  s_7617f26f9b8209::t_73a06be8f75b3e 1-88
+leader/michelle-williams.html
+  s_7617f26f9b8209::t_a7fe6331ee882b 1-88
+leader/mike-jordan.html
+  s_7617f26f9b8209::t_3a78f4166450ea 1-88
+leader/mike-kurtz.html
+  s_7617f26f9b8209::t_c665d9e1e4af1a 1-88
+leader/mike-rubino.html
+  s_7617f26f9b8209::t_0a7aa48cfb7d19 1-88
+leader/mishaal-al-obaid.html
+  s_7617f26f9b8209::t_8d44c961132758 1-88
+leader/missy-jerome.html
+  s_7617f26f9b8209::t_2e0aefc099942e 1-88
+leader/mohammed-al-amawi.html
+  s_7617f26f9b8209::t_9d6e4d6f2761d5 1-88
+leader/moonmoon-varma.html
+  s_7617f26f9b8209::t_e8f6fd6cfec44f 1-88
+leader/moran-dori.html
+  s_7617f26f9b8209::t_0bbdf4d838e080 1-88
+leader/moran-lahat.html
+  s_7617f26f9b8209::t_16ef89cc53f603 1-88
+leader/moran-melamoud.html
+  s_7617f26f9b8209::t_cdc2dd849bde6c 1-88
+leader/myla-ramos.html
+  s_7617f26f9b8209::t_40e4f89c2360ad 1-88
+leader/nairim-avila.html
+  s_7617f26f9b8209::t_528e889b7f81ab 1-88
+leader/najib-makarem.html
+  s_7617f26f9b8209::t_f2fbf970fa88aa 1-88
+leader/najlaa-albuanain.html
+  s_7617f26f9b8209::t_3c5b9b46ff4147 1-88
+leader/natalie-javid.html
+  s_7617f26f9b8209::t_11c82823732018 1-88
+leader/natasha-cuthbert.html
+  s_7617f26f9b8209::t_913fcf09546f45 1-88
+leader/natasha-lee.html
+  s_7617f26f9b8209::t_355f56f98ebd5e 1-88
+leader/nathalie-scardino.html
+  s_7617f26f9b8209::t_defa463364470e 1-88
+leader/nelly-boustany.html
+  s_7617f26f9b8209::t_d0577dde43aaa2 1-88
+leader/nina-vaca.html
+  s_7617f26f9b8209::t_347e7d737e26fe 1-88
+leader/nirit-peled-muntz.html
+  s_7617f26f9b8209::t_f3bd6be976b371 1-88
+leader/nish-parikh.html
+  s_7617f26f9b8209::t_884037536ec84d 1-88
+leader/nishidaran-chandran.html
+  s_7617f26f9b8209::t_7cec5bc28699cb 1-88
+leader/nitesh-sharma.html
+  s_7617f26f9b8209::t_75890a78abebd8 1-88
+leader/noa-kremer.html
+  s_7617f26f9b8209::t_0e5549c162bf3f 1-88
+leader/noa-mindlin.html
+  s_7617f26f9b8209::t_440f3597fa81dd 1-88
+leader/noora-al-reyasi.html
+  s_7617f26f9b8209::t_76d24f803c0a85 1-88
+leader/nurit-shiber.html
+  s_7617f26f9b8209::t_02850bdf335c29 1-88
+leader/oisin-o-gogain.html
+  s_7617f26f9b8209::t_92ef050326c6a2 1-88
+leader/olivia-cancio.html
+  s_7617f26f9b8209::t_adfef57570a39a 1-88
+leader/omer-kfir.html
+  s_7617f26f9b8209::t_02921d25133f31 1-88
+leader/orit-rappaport.html
+  s_7617f26f9b8209::t_f72ecf60a26503 1-88
+leader/orly-pascal.html
+  s_7617f26f9b8209::t_3f444849e5fbe6 1-88
+leader/pablo-camargo-torres.html
+  s_7617f26f9b8209::t_ddb24be25820ea 1-88
+leader/pallavi-walia.html
+  s_7617f26f9b8209::t_6a1b5173b00d2f 1-88
+leader/paul-labelle.html
+  s_7617f26f9b8209::t_b4c29f2de21fde 1-88
+leader/paula-benevides.html
+  s_7617f26f9b8209::t_7f8daa70ff1570 1-88
+leader/paula-coughlan.html
+  s_7617f26f9b8209::t_03821b222ed9c0 1-88
+leader/placid-jover.html
+  s_7617f26f9b8209::t_ab166ece483449 1-88
+leader/pramukh-jeyathilak.html
+  s_7617f26f9b8209::t_00de6ffa497128 1-88
+leader/pratik-patel.html
+  s_7617f26f9b8209::t_f032988003b702 1-88
+leader/prerna-ajmera.html
+  s_7617f26f9b8209::t_57740bb30fb976 1-88
+leader/priscila-ramirez.html
+  s_7617f26f9b8209::t_2083fedc0cec71 1-88
+leader/priti-kataria.html
+  s_7617f26f9b8209::t_625fbe72dcebfb 1-88
+leader/priya-tiruviti.html
+  s_7617f26f9b8209::t_8b3a19e5677063 1-88
+leader/raj-sardana.html
+  s_7617f26f9b8209::t_bde9eb8178bab6 1-88
+leader/ratul-ghosh.html
+  s_7617f26f9b8209::t_b7cc2fd5ac486e 1-88
+leader/rebecca-cenni-leventhal.html
+  s_7617f26f9b8209::t_43e993b4b94895 1-88
+leader/rebecca-oakley.html
+  s_7617f26f9b8209::t_51fc6dd5bce0b2 1-88
+leader/rebecca-rogers-tijerino.html
+  s_7617f26f9b8209::t_12f7c4d041af53 1-88
+leader/rebecca-walsh.html
+  s_7617f26f9b8209::t_9673ebfaf94192 1-88
+leader/renata-dionello.html
+  s_7617f26f9b8209::t_0ac89e4173c647 1-88
+leader/renee-radler.html
+  s_7617f26f9b8209::t_31ef8bc3f5e952 1-88
+leader/revital-lavie-cohen.html
+  s_7617f26f9b8209::t_9520702c7663d5 1-88
+leader/rini-karlin.html
+  s_7617f26f9b8209::t_22befb71c3d779 1-88
+leader/robert-gama.html
+  s_7617f26f9b8209::t_f46faff683cb15 1-88
+leader/roberta-duarte.html
+  s_7617f26f9b8209::t_656107d8e3300d 1-88
+leader/robin-leopold.html
+  s_7617f26f9b8209::t_b8b493803989e7 1-88
+leader/rodrigo-alcaine.html
+  s_7617f26f9b8209::t_2af28ad8e46e0e 1-88
+leader/rohini-sachitanand.html
+  s_7617f26f9b8209::t_ac7f99b7cc0038 1-88
+leader/rona-zur-turetz.html
+  s_7617f26f9b8209::t_08e0a09c3bd983 1-88
+leader/ross-mandiwall.html
+  s_7617f26f9b8209::t_1e5b2982ed4406 1-88
+leader/roz-lever.html
+  s_7617f26f9b8209::t_6b14a12abc76b7 1-88
+leader/ruth-lyall.html
+  s_7617f26f9b8209::t_7d0745881f3fb2 1-88
+leader/ryan-festerling.html
+  s_7617f26f9b8209::t_76450daa443937 1-88
+leader/ryan-mills.html
+  s_7617f26f9b8209::t_c762263b7b6a30 1-88
+leader/sabrina-martins.html
+  s_7617f26f9b8209::t_9c06bd72342fc5 1-88
+leader/sajith-sreedharan.html
+  s_7617f26f9b8209::t_3a90e5f312737f 1-88
+leader/sakaar-anand.html
+  s_7617f26f9b8209::t_9a191c6427e2b6 1-88
+leader/sam-bowler.html
+  s_7617f26f9b8209::t_2f3420fefb6c38 1-88
+leader/sam-turner.html
+  s_7617f26f9b8209::t_48b9c009a195da 1-88
+leader/sander-van-t-noordende.html
+  s_7617f26f9b8209::t_a962bb7105698e 1-88
+leader/sanjeev-tirath.html
+  s_7617f26f9b8209::t_b8f3c9dc83fe81 1-88
+leader/santos-videla.html
+  s_7617f26f9b8209::t_da97826d1a9e1c 1-88
+leader/sapna-gopinath-kizhekkeveettil.html
+  s_7617f26f9b8209::t_a5f4b63ea696bd 1-88
+leader/sarah-armstrong.html
+  s_7617f26f9b8209::t_7e54d823cc1f83 1-88
+leader/sarah-boulogne.html
+  s_7617f26f9b8209::t_20d4ec2f2df2c3 1-88
+leader/sarah-franklin.html
+  s_7617f26f9b8209::t_95d0b5cee27dbf 1-88
+leader/sarah-miles.html
+  s_7617f26f9b8209::t_5d856faf55cdbd 1-88
+leader/sarah-shen.html
+  s_7617f26f9b8209::t_347550b75f8b5a 1-88
+leader/sarah-tilley.html
+  s_7617f26f9b8209::t_d794c0da55f8df 1-88
+leader/saumya-mittal.html
+  s_7617f26f9b8209::t_417537609baae9 1-88
+leader/sebastian-fernandez-silva.html
+  s_7617f26f9b8209::t_188c05656e9357 1-88
+leader/sehr-ahmed.html
+  s_7617f26f9b8209::t_c570964ccac7d0 1-88
+leader/sharon-dayan.html
+  s_7617f26f9b8209::t_e8c66a13d8bf47 1-88
+leader/sharon-doherty.html
+  s_7617f26f9b8209::t_3bdd734e07944b 1-88
+leader/sharon-shaked.html
+  s_7617f26f9b8209::t_d9d47baa786df9 1-88
+leader/sharyn-carlson.html
+  s_7617f26f9b8209::t_21beb0df632305 1-88
+leader/shawn-flood.html
+  s_7617f26f9b8209::t_aea0d0098f8c08 1-88
+leader/shehab-bashayan.html
+  s_7617f26f9b8209::t_7275fbb0f6ab14 1-88
+leader/shelly-fischer-egoz.html
+  s_7617f26f9b8209::t_600bc33195d687 1-88
+leader/shilpa-arya.html
+  s_7617f26f9b8209::t_57c372152684e7 1-88
+leader/shira-milshtein-ph-d.html
+  s_7617f26f9b8209::t_0e96346f873375 1-88
+leader/shorouk-habib-al-redha.html
+  s_7617f26f9b8209::t_26d697a2e27640 1-88
+leader/shruti-ganeriwala.html
+  s_7617f26f9b8209::t_50f6c46cbb514e 1-88
+leader/shweta-anil-mishra.html
+  s_7617f26f9b8209::t_50fc32f67111e0 1-88
+leader/shweta-singh.html
+  s_7617f26f9b8209::t_e7b7c48c43ecbc 1-88
+leader/sian-lewis.html
+  s_7617f26f9b8209::t_6d21623de8408f 1-88
+leader/sigal-amano.html
+  s_7617f26f9b8209::t_97f187521d4463 1-88
+leader/siham-halabi.html
+  s_7617f26f9b8209::t_cd0154c4331ed1 1-88
+leader/sinead-godkin.html
+  s_7617f26f9b8209::t_98be43c1aab31a 1-88
+leader/siwar-zein.html
+  s_7617f26f9b8209::t_c4095ce674b16a 1-88
+leader/slava-smirnikhin.html
+  s_7617f26f9b8209::t_7062f84ae33b37 1-88
+leader/sneha-arora.html
+  s_7617f26f9b8209::t_24b92b28b7d080 1-88
+leader/sophie-hurcombe.html
+  s_7617f26f9b8209::t_8174e4fe9136f2 1-88
+leader/sophie-lees.html
+  s_7617f26f9b8209::t_779c0013d2a5b5 1-88
+leader/stephanie-rogers.html
+  s_7617f26f9b8209::t_304c49cd0e391c 1-88
+leader/steve-mendez.html
+  s_7617f26f9b8209::t_6270f9d8746c53 1-88
+leader/steven-kekich.html
+  s_7617f26f9b8209::t_d05fdcb9d45428 1-88
+leader/sung-hae-kim.html
+  s_7617f26f9b8209::t_cc221c53e2db52 1-88
+leader/sunny-ackerman.html
+  s_7617f26f9b8209::t_7ed5b078359612 1-88
+leader/susan-benedict.html
+  s_7617f26f9b8209::t_ccdcef860274a4 1-88
+leader/tabbashum-khan.html
+  s_7617f26f9b8209::t_e462d6741f18fc 1-88
+leader/tal-adar.html
+  s_7617f26f9b8209::t_b607b7d10f4c16 1-88
+leader/tal-raziel-yosef.html
+  s_7617f26f9b8209::t_9adf654409b250 1-88
+leader/tamar-nulman.html
+  s_7617f26f9b8209::t_b7701c0b088538 1-88
+leader/tamer-essam.html
+  s_7617f26f9b8209::t_7e5d9308a18395 1-88
+leader/tamim-alkhalifah.html
+  s_7617f26f9b8209::t_401dc1943cd1aa 1-88
+leader/tammi-heaton.html
+  s_7617f26f9b8209::t_22e33eed79631f 1-88
+leader/tammy-sala.html
+  s_7617f26f9b8209::t_cc4d99e4fc00cb 1-88
+leader/tanvi-choksi.html
+  s_7617f26f9b8209::t_2e83223638f18f 1-88
+leader/taryn-owen.html
+  s_7617f26f9b8209::t_7adbf10512f824 1-88
+leader/taso-du-val.html
+  s_7617f26f9b8209::t_99235febbb66c7 1-88
+leader/tatiana-barrocal-porto.html
+  s_7617f26f9b8209::t_4d9fd716a14774 1-88
+leader/taylor-wallinger.html
+  s_7617f26f9b8209::t_26ee5d302f09fc 1-88
+leader/teija-saari.html
+  s_7617f26f9b8209::t_45fdda260dd49f 1-88
+leader/tiger-de-souza.html
+  s_7617f26f9b8209::t_6df87674f8be23 1-88
+leader/timi-awesu.html
+  s_7617f26f9b8209::t_68daefae670c34 1-88
+leader/tirumala-reddy-koduri.html
+  s_7617f26f9b8209::t_b3d4ef23c7b121 1-88
+leader/tj-emsley.html
+  s_7617f26f9b8209::t_83f7d0e9b1327f 1-88
+leader/toby-hough.html
+  s_7617f26f9b8209::t_fd3c07bed51c45 1-88
+leader/tom-richards.html
+  s_7617f26f9b8209::t_c4b95f31704552 1-88
+leader/tony-le.html
+  s_7617f26f9b8209::t_64a86a632bd6d8 1-88
+leader/traci-fiatte-thomas.html
+  s_7617f26f9b8209::t_546b53db883648 1-88
+leader/tres-garza.html
+  s_7617f26f9b8209::t_8023a84312db64 1-88
+leader/trisha-conley.html
+  s_7617f26f9b8209::t_8b148b8464b8c3 1-88
+leader/tzurit-golan.html
+  s_7617f26f9b8209::t_3ad92a7966ee2e 1-88
+leader/utsav-khandelwal.html
+  s_7617f26f9b8209::t_c1cb9c8875b317 1-88
+leader/uyon-johnson.html
+  s_7617f26f9b8209::t_5c4de92509128d 1-88
+leader/valeria-urbina.html
+  s_7617f26f9b8209::t_7bd8002774f9dc 1-88
+leader/veronica-peixoto-coelho.html
+  s_7617f26f9b8209::t_a9c33d25a78522 1-88
+leader/vicki-marchington.html
+  s_7617f26f9b8209::t_7aa62c45238ade 1-88
+leader/victoria-loza.html
+  s_7617f26f9b8209::t_6e546025f77aec 1-88
+leader/vitor-hugo-cid.html
+  s_7617f26f9b8209::t_5eea2f0fc954d1 1-88
+leader/viviane-ximenes.html
+  s_7617f26f9b8209::t_31e81a35a3e92a 1-88
+leader/vrinda-sood.html
+  s_7617f26f9b8209::t_54343091417629 1-88
+leader/wendy-person.html
+  s_7617f26f9b8209::t_a584ce92dad467 1-88
+leader/wendy-williams.html
+  s_7617f26f9b8209::t_b3a6536326be28 1-88
+leader/will-bronaugh.html
+  s_7617f26f9b8209::t_811765ebf114a9 1-88
+leader/will-pattenden.html
+  s_7617f26f9b8209::t_1d6d12a7fb139d 1-88
+leader/yael-geffen.html
+  s_7617f26f9b8209::t_0471f4968f5e08 1-88
+leader/yael-sapir-zehavi.html
+  s_7617f26f9b8209::t_f572961b540ea0 1-88
+leader/yanina-bustos.html
+  s_7617f26f9b8209::t_94c7115fefd947 1-88
+leader/yenny-wong.html
+  s_7617f26f9b8209::t_8da7d1eec5c311 1-88
+leader/yiftah-yoffe.html
+  s_7617f26f9b8209::t_899b53df1df4c9 1-88
+leader/yogev-goldis.html
+  s_7617f26f9b8209::t_40d1c803a96657 1-88
+leader/zohar-tadmor-eilat.html
+  s_7617f26f9b8209::t_507d07bafd66e4 1-88
+scripts/build_from_final.py
+  s_7617f26f9b8209::t_f6e33ced5ff738 1-82
+scripts/build_leaders.py
+  s_c02eac0835a77a::t_cfaa2865ddaeb6 1-201
+scripts/build_site.py
+  s_7617f26f9b8209::t_1b450baaf5019d 1-288
+assets/hero-line-top.svg
+  s_7617f26f9b8209::t_df255466941ab6 1-3
+assets/hero-title-underline.svg
+  s_7617f26f9b8209::t_cb3cf13aec30c3 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "15940a1f3cfa041f883088a0b6285c462547b652",
+  "prompts": {},
+  "sessions": {
+    "s_7617f26f9b8209": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d563c4e6-10d7-47e1-953b-993f47c59133",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "amittz <amittz@papayaglobal.com>"
+    },
+    "s_c02eac0835a77a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "58e3721c-0517-4e3c-ba1f-2ed8916bddfe",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "amittz <amittz@papayaglobal.com>"
+    }
+  }
+}
