@@ -39,7 +39,11 @@
     function add(list) { (list || []).forEach(function (p) { if (!pool[p.id]) pool[p.id] = p; }); }
     add(L.global); add(L.rising); add(L.watchlist);
     Object.keys(L.aiops || {}).forEach(function (k) { add(L.aiops[k]); });
-    return FEATURED_IDS.map(function (id) { return pool[id]; }).filter(Boolean);
+    var list = FEATURED_IDS.map(function (id) { return pool[id]; }).filter(Boolean);
+    Object.keys(pool).sort().forEach(function (id) {  /* top up with people who have a photo */
+      if (list.length < 8 && pool[id].photo && list.indexOf(pool[id]) < 0) list.push(pool[id]);
+    });
+    return list;
   })();
   var track = $('peopleTrack');
   function tile(p, hidden) {

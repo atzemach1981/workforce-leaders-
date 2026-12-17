@@ -658,3 +658,14 @@
 #papaya-lp a.person { display: block; color: inherit; text-decoration: none; cursor: pointer; }
 #papaya-lp a.person:focus-visible { outline: 2px solid var(--red, #FF3924); outline-offset: 2px; }
 #papaya-lp a.person:hover .caption strong { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Evidence trail (honoree page) */
+#papaya-lp .pf-ev{margin-top:clamp(56px,8vw,110px);max-width:1200px}
+#papaya-lp .pf-ev h2{font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-.03em;margin:0 0 32px}
+#papaya-lp .pf-ev ol{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.14)}
+#papaya-lp .pf-ev li{display:grid;grid-template-columns:40px 190px minmax(0,1fr);gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+#papaya-lp .pf-ev .ev-n{font-size:12px;font-weight:800}
+#papaya-lp .pf-ev .ev-h{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#papaya-lp .pf-ev .ev-u{color:inherit;text-decoration:none;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+#papaya-lp .pf-ev .ev-u:hover{opacity:1;text-decoration:underline}
+@media(max-width:700px){#papaya-lp .pf-ev li{grid-template-columns:32px minmax(0,1fr);row-gap:6px}#papaya-lp .pf-ev .ev-u{grid-column:2}}

@@ -3,7 +3,7 @@
 
   python3 scripts/build_from_final.py            # reads source/Workforce_Leaders_Final_Site_Data.xlsx + source/"Profile Pictures"/
 
-Sheet "Site-Ready Data" is the source of truth: one row per person per list (9 lists x 50).
+Sheet "Final" is the source of truth (one row per person: Name, Title, Company, Sector, LinkedIn, Site profile, Article 1-4).
 Name, title, company, focus and LinkedIn come from the sheet. The longer "about" text is carried over
 from the existing leaders.js (the sheet has no about column). Photos come from "Profile Pictures/<Full Name>.jpg",
 resized to 800px into assets/people/<id>.jpg; if a person has no file there, an older photo is kept.
@@ -25,40 +25,34 @@ nfc = lambda s: unicodedata.normalize("NFC", s).strip()
 
 
 def main():
-    ws = openpyxl.load_workbook(XLSX, data_only=True)["Site-Ready Data"]
+    ws = openpyxl.load_workbook(XLSX, data_only=True)["Final"]
     rows = list(ws.iter_rows(values_only=True)); ix = {k: i for i, k in enumerate(rows[0])}
-    rows = [r for r in rows[1:] if r[ix["Full Name"]]]
-
-    old = json.loads(re.search(r"window\.LEADERS\s*=\s*(\{.*\});", open(OUT, encoding="utf-8").read(), re.S).group(1))
-    oldp = {}
-    for c in ("global", "rising", "watchlist"):
-        for p in old[c]: oldp.setdefault(p["id"], p)
-    for l in old["aiops"].values():
-        for p in l: oldp.setdefault(p["id"], p)
+    rows = [r for r in rows[1:] if r[ix["Name"]]]
+    cell = lambda r, k: (r[ix[k]] or "").strip() if isinstance(r[ix[k]] or "", str) else str(r[ix[k]])
 
     files = {}
     for f in os.listdir(PICS):
-        if f.lower().endswith((".jpg", ".jpeg", ".png")):
+        if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
             n = nfc(os.path.splitext(f)[0]); files[slug(n)] = f; files.setdefault(slug(SUFFIX.sub("", n)), f)
 
     out = {"global": [], "rising": [], "watchlist": [], "aiops": {k: [] for k in REGIONS}}
-    seen, used, nopic, fresh = set(), set(), [], 0
+    seen, nopic, fresh = set(), [], 0
     for r in rows:
-        name = nfc(r[ix["Full Name"]]); cat, reg = list_key(r[ix["Source (List Name)"]])
+        name = nfc(r[ix["Name"]]); cat, reg = list_key(cell(r, "Sector"))
         pid = slug(name)
-        if pid in EXCLUDE: continue
-        if (cat, reg, pid) in seen: continue
+        if pid in EXCLUDE or (cat, reg, pid) in seen: continue
         seen.add((cat, reg, pid))
-        o = oldp.get(pid, {})
         clean = SUFFIX.sub("", name)
-        p = {"id": pid, "name": name, "title": nfc(r[ix["Title"]] or ""), "company": nfc(r[ix["Company"]] or ""),
-             "focus": html.unescape((r[ix["Focus"]] or "").strip()), "about": html.unescape(o.get("about", "")),
-             "linkedin": (r[ix["LinkedIn URL"]] or "").strip(), "last": o.get("last") or clean.split()[-1]}
+        arts = [cell(r, "Article %d" % i) for i in (1, 2, 3, 4)]
+        p = {"id": pid, "name": name, "title": cell(r, "Title"), "company": cell(r, "Company"),
+             "sector": cell(r, "Sector"), "about": html.unescape(cell(r, "Site profile")),
+             "linkedin": cell(r, "LinkedIn"), "articles": [a for a in arts if a], "last": clean.split()[-1]}
         f = files.get(pid) or files.get(slug(clean))
         dest = os.path.join(PEOPLE, pid + ".jpg")
-        if f and pid not in used:
+        if f:
             subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "85", "-Z", "800", os.path.join(PICS, f), "--out", dest], capture_output=True)
-            used.add(pid); fresh += 1
+            fresh += 1
+        elif os.path.exists(dest): os.remove(dest)
         if os.path.exists(dest) and os.path.getsize(dest) > 1000: p["photo"] = "assets/people/%s.jpg" % pid
         else: nopic.append(name)
         (out[cat] if reg is None else out[cat][reg]).append(p)

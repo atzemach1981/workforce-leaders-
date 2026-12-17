@@ -199,6 +199,18 @@ def cat_body(base):
 '''
 
 
+def evidence(p):
+    arts = p.get('articles') or []
+    if not arts:
+        return ''
+    rows = ''
+    for i, u in enumerate(arts, 1):
+        host = re.sub(r'^www\.', '', re.sub(r'^https?://', '', u).split('/')[0])
+        rows += (f'<li><span class="ev-n">{i:02d}</span><span class="ev-h">{e(host)}</span>'
+                 f'<a class="ev-u" href="{e(u, True)}" target="_blank" rel="noopener noreferrer">{e(u)}</a></li>')
+    return f'<section class="pf-ev" aria-labelledby="evT"><h2 id="evT">Evidence trail</h2><ol>{rows}</ol></section>'
+
+
 def profile_body(p, memberships):
     def body(base):
         photo = (f'<img src="{base}{p["photo"]}" alt="{e(p["name"], True)}">' if p.get('photo')
@@ -226,13 +238,14 @@ def profile_body(p, memberships):
         <h1 class="pf-name">{e(p["name"])}</h1>
         <p class="pf-role">{e(p.get("title") or "")}</p>
         <p class="pf-co">{e(p.get("company") or "")}</p>
-        {field("Focus", e(p["focus"])) if p.get("focus") else ""}
+        {field("Sector", e(p["sector"])) if p.get("sector") else ""}
         {field("Profile", f'<a href="{e(p["linkedin"], True)}" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>') if p.get("linkedin") else ""}
         <button class="pf-share" id="copyLink" type="button" data-title="{e(p["name"], True)}">Share</button>
         {sec(p.get('about'))}
       </div>
       <div class="pf-photo">{photo}</div>
     </article>
+    {evidence(p)}
     </div>
   </section>
 '''
