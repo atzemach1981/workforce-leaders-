@@ -211,7 +211,26 @@ def evidence(p):
     return f'<section class="pf-ev" aria-labelledby="evT"><h2 id="evT">Evidence trail</h2><ol>{rows}</ol></section>'
 
 
-def profile_body(p, memberships):
+def sector_mates(p):
+    return [q for q in ALL_PEOPLE if q.get('sector') == p.get('sector') and q['id'] != p['id']] if p.get('sector') else []
+
+
+def mates_html(base, lst):
+    if not lst:
+        return ''
+    cards = ''
+    for q in lst:
+        img = (f'<img src="{base}{q["photo"]}" alt="" loading="lazy">' if q.get('photo') else '')
+        sub = ', '.join(x for x in (q.get('title'), q.get('company')) if x)
+        cards += (f'<a class="mm" href="{base}leader/{q["id"]}.html"><span class="mm-p">{img}</span>'
+                  f'<strong>{e(q["name"])}</strong><span>{e(sub)}</span></a>')
+    return f'<section class="pf-more" aria-labelledby="mrT"><h2 id="mrT">More in this sector</h2><div class="mm-grid">{cards}</div></section>'
+
+
+ALL_PEOPLE = []
+
+
+def profile_body(p, memberships, mates=()):
     def body(base):
         photo = (f'<img src="{base}{p["photo"]}" alt="{e(p["name"], True)}">' if p.get('photo')
                  else '<span class="initials">' + e(''.join(w[0] for w in p['name'].split())[:2]) + '</span>')
@@ -232,20 +251,20 @@ def profile_body(p, memberships):
   <section class="directory" id="directory">
     <div class="cat-bg" aria-hidden="true"><canvas class="hero-bg" id="catBg"></canvas></div>
     <div class="directory-inner">
-    <nav class="cat-nav" aria-label="Back"><a class="back" href="{base}{first[1]}">&larr;&nbsp; {e(first[0])}</a><a class="back" href="{base}index.html#cats">All categories</a></nav>
+    <nav class="cat-nav" aria-label="Back"><a class="back" href="{base}{first[1]}">&larr;&nbsp; {e(p.get('sector') or first[0])} honorees</a><a class="back" href="{base}index.html#cats">All categories</a></nav>
     <article class="pf">
       <div class="pf-body">
         <h1 class="pf-name">{e(p["name"])}</h1>
         <p class="pf-role">{e(p.get("title") or "")}</p>
         <p class="pf-co">{e(p.get("company") or "")}</p>
         {field("Sector", e(p["sector"])) if p.get("sector") else ""}
-        {field("Profile", f'<a href="{e(p["linkedin"], True)}" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>') if p.get("linkedin") else ""}
-        <button class="pf-share" id="copyLink" type="button" data-title="{e(p["name"], True)}">Share</button>
+        <div class="pf-f"><span>Profile</span><div class="pf-row">{f'<a href="{e(p["linkedin"], True)}" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>' if p.get("linkedin") else ""}<button class="pf-share" id="copyLink" type="button" data-title="{e(p["name"], True)}">Share</button></div></div>
         {sec(p.get('about'))}
       </div>
       <div class="pf-photo">{photo}</div>
     </article>
     {evidence(p)}
+    {mates_html(base, mates)}
     </div>
   </section>
 '''
@@ -288,11 +307,12 @@ def main():
     for region, lst in D.get('aiops', {}).items():
         add('aiops', region, lst)
 
+    ALL_PEOPLE.extend(people.values())
     for pid, p in people.items():
         role = ', '.join(x for x in (p.get('title'), p.get('company')) if x)
         about = re.sub(r'\s+', ' ', (p.get('about') or p.get('focus') or '')).strip()
         desc = f'{p["name"]}, {role}. ' + (about[:140].rstrip() + ('…' if len(about) > 140 else '') if about else '2026 Global Workforce Leaders honoree.')
-        page(f'leader/{pid}.html', f'{p["name"]} | {SITE}', desc, profile_body(p, member[pid]),
+        page(f'leader/{pid}.html', ' · '.join(x for x in (p['name'], p.get('company')) if x), desc, profile_body(p, member[pid], sector_mates(p)),
              {'type': 'profile', 'id': pid}, site_url, p.get('photo'))
     print(f'wrote index.html, {len(CATS)} category pages, {len(people)} leader pages')
 

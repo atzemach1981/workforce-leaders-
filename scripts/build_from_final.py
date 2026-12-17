@@ -30,10 +30,13 @@ def main():
     rows = [r for r in rows[1:] if r[ix["Name"]]]
     cell = lambda r, k: (r[ix[k]] or "").strip() if isinstance(r[ix[k]] or "", str) else str(r[ix[k]])
 
-    files = {}
-    for f in os.listdir(PICS):
-        if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
-            n = nfc(os.path.splitext(f)[0]); files[slug(n)] = f; files.setdefault(slug(SUFFIX.sub("", n)), f)
+    # exact match only: file stem == Name cell; extension order jpg, jpeg, png, webp
+    EXTS = (".jpg", ".jpeg", ".png", ".webp"); files = {}
+    for f in sorted(os.listdir(PICS)):
+        st, ext = os.path.splitext(f)
+        if ext.lower() in EXTS:
+            k = nfc(st)
+            if k not in files or EXTS.index(ext.lower()) < EXTS.index(os.path.splitext(files[k])[1].lower()): files[k] = f
 
     out = {"global": [], "rising": [], "watchlist": [], "aiops": {k: [] for k in REGIONS}}
     seen, nopic, fresh = set(), [], 0
@@ -47,7 +50,7 @@ def main():
         p = {"id": pid, "name": name, "title": cell(r, "Title"), "company": cell(r, "Company"),
              "sector": cell(r, "Sector"), "about": html.unescape(cell(r, "Site profile")),
              "linkedin": cell(r, "LinkedIn"), "articles": [a for a in arts if a], "last": clean.split()[-1]}
-        f = files.get(pid) or files.get(slug(clean))
+        f = files.get(name)
         dest = os.path.join(PEOPLE, pid + ".jpg")
         if f:
             subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "85", "-Z", "800", os.path.join(PICS, f), "--out", dest], capture_output=True)

@@ -669,3 +669,20 @@
 #papaya-lp .pf-ev .ev-u{color:inherit;text-decoration:none;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
 #papaya-lp .pf-ev .ev-u:hover{opacity:1;text-decoration:underline}
 @media(max-width:700px){#papaya-lp .pf-ev li{grid-template-columns:32px minmax(0,1fr);row-gap:6px}#papaya-lp .pf-ev .ev-u{grid-column:2}}
+
+/* nav: Categories menu on the right, next to Nominate + search */
+#papaya-lp .nav-nom { margin-left: 4px; }
+#papaya-lp .dd-panel { left: auto; right: 0; }
+
+/* Share beside LinkedIn; more in this sector */
+#papaya-lp .pf-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+#papaya-lp .pf-row .pf-share{margin:0}
+#papaya-lp .pf-more{margin-top:clamp(56px,8vw,110px)}
+#papaya-lp .pf-more h2{font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-.03em;margin:0 0 32px}
+#papaya-lp .mm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:24px}
+#papaya-lp .mm{display:flex;flex-direction:column;gap:6px;color:inherit;text-decoration:none}
+#papaya-lp .mm-p{display:block;aspect-ratio:4/5;background:rgba(255,255,255,.06);overflow:hidden}
+#papaya-lp .mm-p img{width:100%;height:100%;object-fit:cover;display:block}
+#papaya-lp .mm strong{font-size:17px;font-weight:700;margin-top:8px}
+#papaya-lp .mm span:last-child{font-size:14px;opacity:.7;line-height:1.35}
+#papaya-lp .mm:hover strong{text-decoration:underline}
