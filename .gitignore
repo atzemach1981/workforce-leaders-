@@ -1,0 +1,4 @@
+.DS_Store
+__pycache__/
+# private inputs (emails, CRM data, raw photos): keep local only
+source/
