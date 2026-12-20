@@ -732,3 +732,10 @@
 #papaya-lp .pf-row .pf-share:hover{background:#fff;color:#000}
 #papaya-lp .pf-f{margin-bottom:26px}
 #papaya-lp .pf-bio{padding-top:28px}
+
+/* evidence trail hover: burgundy fade, strong on the left to transparent on the right */
+#papaya-lp .pf-ev li{transition:background .25s;padding-left:12px;padding-right:12px;margin:0 -12px}
+#papaya-lp .pf-ev li:hover{background:linear-gradient(90deg,rgba(110,18,48,.85) 0%,rgba(110,18,48,.45) 45%,rgba(110,18,48,0) 100%)}
+#papaya-lp .pf-ev li:hover .ev-u{opacity:1}
+#papaya-lp .pf-ev li{margin:0}
+#papaya-lp .pf-ev ol{margin:0 -12px}
