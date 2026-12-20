@@ -166,8 +166,10 @@ def home_body(base):
   <section class="lead">
     <div class="lead-inner">
       <h1><span>The people shaping</span> <span>how global teams</span> <span>hire, pay, and grow</span></h1>
-      <p class="hero-sub">AI is reshaping HR, contingent talent is becoming core to workforce strategy, and "hiring globally" means something different than it did two years ago. These are the executives, operators, and researchers driving that change.</p>
-      <a class="hero-btn" href="#cats">View full 2026 list</a>
+      <div class="lead-side">
+        <p class="hero-sub">AI is reshaping HR, contingent talent is becoming core to workforce strategy, and "hiring globally" means something different than it did two years ago. These are the executives, operators, and researchers driving that change.</p>
+        <a class="hero-btn" href="#cats">View full 2026 list</a>
+      </div>
     </div>
   </section>
 

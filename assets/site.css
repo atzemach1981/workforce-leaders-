@@ -775,3 +775,12 @@
 #papaya-lp .lead h1{font-size:clamp(44px,6.2vw,88px);font-weight:800;line-height:.98;letter-spacing:-.035em;margin:0;padding-bottom:.08em;color:#fff;-webkit-text-fill-color:#fff;background:none}
 #papaya-lp .lead h1 span{display:block;white-space:nowrap}
 @media(max-width:900px){#papaya-lp .lead h1 span{display:inline;white-space:normal}}
+
+/* lead: headline left, text + button right, on black */
+#papaya-lp .lead{background:#000;min-height:min(78vh,760px);display:flex;align-items:center;padding:clamp(70px,8vw,120px) clamp(1.5rem,6vw,5rem)}
+#papaya-lp .lead-inner{width:100%;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
+#papaya-lp .lead h1{font-style:italic;font-size:clamp(40px,5.4vw,78px);line-height:1.02;letter-spacing:-.03em}
+#papaya-lp .lead .hero-sub{color:#fff;font-weight:300;font-size:17px;line-height:1.65;max-width:520px;margin:0}
+#papaya-lp .lead .hero-btn{margin-top:36px}
+@media(max-width:900px){#papaya-lp .lead{min-height:0}#papaya-lp .lead-inner{grid-template-columns:1fr;gap:32px}}
+#papaya-lp .lead h1{font-size:clamp(34px,4.2vw,60px)}#papaya-lp .lead-inner{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
