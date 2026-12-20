@@ -1,0 +1,20 @@
+assets/site.css
+  s_c02eac0835a77a::t_83107d40e03ada 735-739
+  s_c02eac0835a77a::t_e4e063a3c9b4b3 740-741
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "64e32633cb7c3873d0d82c0cb9b1cff765ecc8ea",
+  "prompts": {},
+  "sessions": {
+    "s_c02eac0835a77a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "58e3721c-0517-4e3c-ba1f-2ed8916bddfe",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Amit Tzemach <amittz@papayaglobal.com>"
+    }
+  }
+}
