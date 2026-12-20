@@ -745,3 +745,10 @@
 #papaya-lp .person .photo, #papaya-lp .card .photo, #papaya-lp .face, #papaya-lp .pf-photo, #papaya-lp .mm-p { border-radius: 14px; overflow: hidden; }
 #papaya-lp .pf-photo { border-radius: 18px; }
 #papaya-lp .pf-photo img, #papaya-lp .mm-p img, #papaya-lp .face img, #papaya-lp .card .photo img, #papaya-lp .person .photo img { border-radius: inherit; }
+
+/* carousel: spacing between photos, rounded */
+#papaya-lp .person { flex: 0 0 324px; width: 324px; padding: 0 12px; box-sizing: border-box; }
+#papaya-lp .person .photo { border-radius: 16px; }
+#papaya-lp .person .caption { padding-left: 4px; padding-right: 4px; }
+#papaya-lp .people { padding-top: 28px; }
+@media (max-width: 900px) { #papaya-lp .person { flex-basis: 234px; width: 234px; } }
