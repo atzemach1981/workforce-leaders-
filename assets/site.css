@@ -812,3 +812,14 @@
 #papaya-lp .person .photo, #papaya-lp .person .photo img { border-radius: 0; }
 #papaya-lp .person .caption { padding: 14px 16px 22px; }
 @media (max-width: 900px) { #papaya-lp .person { flex-basis: 210px; width: 210px; } }
+
+/* people photos: soft feathered edges on the pastel background */
+#papaya-lp .pf-photo, #papaya-lp .mm-p, #papaya-lp .card .photo,
+#papaya-lp .card:nth-child(even) .photo { background: url(bg-soft.jpg) center / cover no-repeat; }
+#papaya-lp .pf-photo img, #papaya-lp .mm-p img, #papaya-lp .card .photo img {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 7%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 7%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+#papaya-lp .pf-photo .initials, #papaya-lp .card .photo .initials { color: #8d86a8; -webkit-text-fill-color: #8d86a8; }
