@@ -213,7 +213,7 @@
     var url = location.href.split('#')[0], name = copyBtn.getAttribute('data-title'), caption = copyBtn.getAttribute('data-caption') || name;
     var NETS = {
       linkedin: { label: 'LinkedIn', go: 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url) },
-      instagram: { label: 'Instagram', go: '' },
+      instagram: { label: 'Instagram', go: 'https://www.instagram.com/' },
       facebook: { label: 'Facebook', go: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url) }
     };
     var m = document.createElement('div');
@@ -231,10 +231,9 @@
       cur = k;
       [].forEach.call(tabs.children, function (t) { t.classList.toggle('on', t.dataset.k === k); t.setAttribute('aria-selected', t.dataset.k === k); });
       m.querySelector('h3').textContent = NETS[k].label + ' post';
-      m.querySelector('.sh-note').textContent = k === 'instagram' ? 'Instagram has no web share link. Copy the text and link, then paste them into your post or story.' : 'Edit the text if you like, then share the link.';
+      m.querySelector('.sh-note').textContent = k === 'instagram' ? 'Instagram has no web share link. Open Instagram, then paste the copied text and link into your post or story.' : 'Edit the text if you like, then share the link.';
       ta.value = caption;
-      goB.style.display = NETS[k].go ? '' : 'none';
-      goB.textContent = 'Share link on ' + NETS[k].label;
+      goB.textContent = (k === 'instagram' ? 'Open ' : 'Share link on ') + NETS[k].label;
     }
     function copy(txt, btn, label) {
       function ok() { btn.textContent = 'Copied'; setTimeout(function () { btn.innerHTML = label; }, 1600); }
@@ -246,7 +245,6 @@
     copyBtn.addEventListener('click', open);
     tabs.addEventListener('click', function (e) { if (e.target.dataset.k) pick(e.target.dataset.k); });
     goB.addEventListener('click', function () {
-      if (cur === 'linkedin' && navigator.clipboard) navigator.clipboard.writeText(ta.value + '\n' + url).catch(function () {});
       window.open(NETS[cur].go, '_blank', 'noopener,noreferrer');
     });
     cpB.addEventListener('click', function () { copy(ta.value + '\n' + url, cpB, 'Copy text &amp; link'); });
