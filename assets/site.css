@@ -784,3 +784,19 @@
 #papaya-lp .lead .hero-btn{margin-top:36px}
 @media(max-width:900px){#papaya-lp .lead{min-height:0}#papaya-lp .lead-inner{grid-template-columns:1fr;gap:32px}}
 #papaya-lp .lead h1{font-size:clamp(34px,4.2vw,60px)}#papaya-lp .lead-inner{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+
+/* hero logo: neon glow pulse, light sweep across the letters, soft line blink */
+#papaya-lp .hero .bm-badge { animation: papaya-glow 3.2s ease-in-out 1.8s infinite; }
+#papaya-lp .hero .bm-badge .ln > span {
+  background: linear-gradient(105deg, var(--red) 0%, var(--red) 42%, #ffb4a6 50%, var(--red) 58%, var(--red) 100%);
+  background-size: 300% 100%; background-position: 100% 0; background-repeat: no-repeat;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  animation: papaya-rise .8s cubic-bezier(.2,.7,.2,1) calc(.3s + var(--i) * .15s) both, papaya-sheen 5s ease-in-out calc(1.8s + var(--i) * .25s) infinite;
+}
+#papaya-lp .hero .bm-badge .line-top, #papaya-lp .hero .bm-badge .line-bottom { animation-name: papaya-draw-x, papaya-blink; }
+#papaya-lp .hero .bm-badge .line-top { animation-duration: .8s, 4.2s; animation-delay: 0s, 1.8s; animation-iteration-count: 1, infinite; animation-fill-mode: both, none; }
+#papaya-lp .hero .bm-badge .line-bottom { animation-name: papaya-reveal, papaya-blink; animation-duration: 1s, 4.2s; animation-delay: .95s, 2.4s; animation-iteration-count: 1, infinite; animation-fill-mode: both, none; }
+@keyframes papaya-glow { 0%,100% { filter: drop-shadow(0 0 4px rgba(255,57,36,.25)); } 50% { filter: drop-shadow(0 0 26px rgba(255,57,36,.75)) drop-shadow(0 0 60px rgba(255,57,36,.35)); } }
+@keyframes papaya-sheen { 0% { background-position: 100% 0; } 45%,100% { background-position: 0% 0; } }
+@keyframes papaya-blink { 0%,86%,100% { opacity: 1; } 89% { opacity: .35; } 92% { opacity: 1; } 95% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { #papaya-lp .hero .bm-badge, #papaya-lp .hero .bm-badge .ln > span, #papaya-lp .hero .bm-badge .line-top, #papaya-lp .hero .bm-badge .line-bottom { animation: none; } #papaya-lp .hero .bm-badge .ln > span { background: none; -webkit-text-fill-color: var(--red); } }
