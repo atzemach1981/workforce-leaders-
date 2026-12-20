@@ -57,6 +57,9 @@
   }
   if (track) [false, true].forEach(function (h) { featured.forEach(function (p) { track.appendChild(tile(p, h)); }); });
 
+  var bm = $('bigMark');
+  if (bm) { if ('IntersectionObserver' in window) new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { bm.classList.add('in'); o.disconnect(); } }, { threshold: .35 }).observe(bm); else bm.classList.add('in'); }
+
   /* ---- directory ---- */
   var categories = [
     { key: 'global', label: 'Global Workforce & Contingent Leaders', count: 51 },

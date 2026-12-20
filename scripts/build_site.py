@@ -166,9 +166,14 @@ def home_body(base):
     <div class="people-track" id="peopleTrack"></div>
   </section>
 
-  <section class="intro">
-    <h2 class="wipe">About us</h2>
-    <p id="aboutText"><span class="past">Workforce strategy used to mean one country, one payroll system, one set of rules.</span> Today, companies hire across borders, blend employees with contractors and contingent talent, and build AI into how they plan, pay, and manage people. <span class="now">We built this list to track the people publicly shaping that shift. Pick a category below to meet them.</span></p>
+  <section class="bigmark" id="bigMark" aria-label="Global Workforce Leaders">
+    <div class="bm-box">
+      <div class="hero-badge bm-badge">
+        <img class="line-top" src="assets/hero-line-top.svg" alt="" />
+        <p><span class="ln"><span style="--i:0">Global</span></span><span class="ln"><span style="--i:1">Workforce</span></span><span class="ln"><span style="--i:2">Leaders</span></span></p>
+        <img class="line-bottom" src="assets/hero-title-underline.svg" alt="" />
+      </div>
+    </div>
   </section>
 
   <section class="cats" id="cats" aria-label="Categories"><div class="cats-bg" aria-hidden="true"><canvas class="hero-bg" id="rowsBg"></canvas></div><h2 class="cats-title">Meet the Papaya Global Workforce Leaders</h2><div class="cats-list" id="catsList"></div></section>

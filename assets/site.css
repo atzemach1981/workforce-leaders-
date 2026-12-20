@@ -752,3 +752,12 @@
 #papaya-lp .person .caption { padding-left: 4px; padding-right: 4px; }
 #papaya-lp .people { padding-top: 28px; }
 @media (max-width: 900px) { #papaya-lp .person { flex-basis: 234px; width: 234px; } }
+
+/* big animated logo under the people strip */
+#papaya-lp .bigmark{--s:2.7;background:var(--ink);padding:clamp(72px,10vw,150px) 0;display:flex;justify-content:center}
+#papaya-lp .bm-box{width:calc(362px * var(--s));height:calc(212px * var(--s));max-width:100%}
+#papaya-lp .bm-badge{margin:0;transform:scale(var(--s));transform-origin:top left}
+#papaya-lp .bigmark:not(.in) .bm-badge .line-top,#papaya-lp .bigmark:not(.in) .bm-badge .line-bottom,#papaya-lp .bigmark:not(.in) .bm-badge .ln>span{animation-play-state:paused}
+@media(max-width:1100px){#papaya-lp .bigmark{--s:2}}
+@media(max-width:800px){#papaya-lp .bigmark{--s:1.45}}
+@media(max-width:520px){#papaya-lp .bigmark{--s:.95}}
