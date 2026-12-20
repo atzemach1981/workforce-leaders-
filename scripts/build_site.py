@@ -37,6 +37,11 @@ def clean_dir(d):
     os.makedirs(d)
 
 
+def ver(name):
+    import hashlib
+    return hashlib.md5(open(os.path.join(ROOT, 'assets', name), 'rb').read()).hexdigest()[:8]
+
+
 def head(title, desc, base, page, site_url, path, image=None):
     canon = (site_url + '/' + path) if site_url else None
     img = image and ((site_url + '/' + image) if site_url else base + image)
@@ -54,7 +59,7 @@ def head(title, desc, base, page, site_url, path, image=None):
 {f'<meta property="og:image" content="{e(img, True)}" />' if img else ''}
 {f'<link rel="canonical" href="{e(canon, True)}" />' if canon else ''}
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="stylesheet" href="{base}assets/site.css" />
+<link rel="stylesheet" href="{base}assets/site.css?v={ver("site.css")}" />
 </head>
 <body>
 <div id="papaya-lp" class="{'view-cat' if page['type'] != 'home' else ''}{' view-profile' if page['type'] == 'profile' else ''}">
@@ -117,14 +122,14 @@ def footer(base):
   <footer class="legal"><p class="by">Global Workforce Leaders, by Papaya Global</p>Inclusion in this list reflects public visibility on these topics. It is not an endorsement by, partnership with, or employment relationship with Papaya Global.</footer>
 </div>
 
-<script src="{base}assets/leaders.js"></script>
-<script src="{base}assets/nominate-config.js"></script>
+<script src="{base}assets/leaders.js?v={ver("leaders.js")}"></script>
+<script src="{base}assets/nominate-config.js?v={ver("nominate-config.js")}"></script>
 '''
 
 
 def tail(base, page):
     return f'''<script>window.PAGE = {json.dumps(page)};</script>
-<script src="{base}assets/site.js"></script>
+<script src="{base}assets/site.js?v={ver("site.js")}"></script>
 </body>
 </html>
 '''
