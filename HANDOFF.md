@@ -11,11 +11,11 @@ Static site, no framework. 1 home page, 4 category pages (`category/`), 444 hono
 | `assets/people/` | Profile photos, 800px JPEGs named `<id>.jpg`. Generated from `source/Profile Pictures`. |
 | `assets/nominate-config.js` | HubSpot `portalId` / `formId` for the Nominate for 2027 form (still empty). |
 | `source/` | Inputs: `Workforce_Leaders_Final_Site_Data.xlsx` (sheet "Site-Ready Data", 9 lists x 50) and `Profile Pictures/<Full Name>.jpg`. The xlsx has emails and CRM data: do not share it. |
-| `scripts/` | `build_from_final.py` (data + photos), `build_site.py` (pages), `build_leaders.py` (shared helpers, older Apify flow). |
+| `scripts/` | `build_from_final.py` (data + photos), `stylize_photos.py` + `cutout.swift` (cut people out, gradient studio background; macOS only), `build_site.py` (pages), `build_leaders.py` (shared helpers, older Apify flow). |
 
 ## Update flow
 1. Replace the xlsx and/or photos in `source/`.
-2. `python3 scripts/build_from_final.py` (needs `pip install openpyxl`), then `python3 scripts/build_site.py --site-url https://<final-address>` (the site URL makes share previews work).
+2. `python3 scripts/build_from_final.py` (needs `pip install openpyxl`), then `python3 scripts/stylize_photos.py` (needs Pillow, numpy, macOS; overwrites assets/people with the gradient-background versions), then `python3 scripts/build_site.py --site-url https://<final-address>` (the site URL makes share previews work).
 3. Upload `index.html`, `category/`, `leader/`, `assets/` together.
 
 ## Open
