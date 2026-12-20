@@ -814,3 +814,12 @@
 @media (max-width: 900px) { #papaya-lp .person { flex-basis: 210px; width: 210px; } }
 #papaya-lp .person .photo img{object-position:center top}
 #papaya-lp .people{padding-top:0;border-top:0}
+
+/* all photo grids: flush, square corners */
+#papaya-lp .cards { gap: 0; }
+#papaya-lp .card, #papaya-lp .card .photo, #papaya-lp .card .photo img { border-radius: 0; }
+#papaya-lp .mm-grid { gap: 0; }
+#papaya-lp .mm-p, #papaya-lp .mm-p img { border-radius: 0; }
+#papaya-lp .mm { padding-bottom: 18px; }
+#papaya-lp .pf-photo, #papaya-lp .pf-photo img { border-radius: 0; }
+#papaya-lp .face, #papaya-lp .face img { border-radius: 0; }
