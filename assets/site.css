@@ -800,3 +800,4 @@
 @keyframes papaya-sheen { 0% { background-position: 100% 0; } 45%,100% { background-position: 0% 0; } }
 @keyframes papaya-blink { 0%,86%,100% { opacity: 1; } 89% { opacity: .35; } 92% { opacity: 1; } 95% { opacity: .5; } }
 @media (prefers-reduced-motion: reduce) { #papaya-lp .hero .bm-badge, #papaya-lp .hero .bm-badge .ln > span, #papaya-lp .hero .bm-badge .line-top, #papaya-lp .hero .bm-badge .line-bottom { animation: none; } #papaya-lp .hero .bm-badge .ln > span { background: none; -webkit-text-fill-color: var(--red); } }
+#papaya-lp .lead{background:var(--ink)}
