@@ -211,6 +211,11 @@ def evidence(p):
     return f'<section class="pf-ev" aria-labelledby="evT"><h2 id="evT">Evidence trail</h2><ol>{rows}</ol></section>'
 
 
+def cap(p):
+    role = ', '.join(x for x in (p.get('title'), p.get('company')) if x)
+    return f'{p["name"]}' + (f', {role},' if role else '') + ' is on the 2026 Global Workforce Leaders list by Papaya Global.'
+
+
 def sector_mates(p):
     return [q for q in ALL_PEOPLE if q.get('sector') == p.get('sector') and q['id'] != p['id']] if p.get('sector') else []
 
@@ -258,7 +263,7 @@ def profile_body(p, memberships, mates=()):
         <p class="pf-role">{e(p.get("title") or "")}</p>
         <p class="pf-co">{e(p.get("company") or "")}</p>
         {field("Sector", e(p["sector"])) if p.get("sector") else ""}
-        <div class="pf-f"><span>Profile</span><div class="pf-row">{f'<a href="{e(p["linkedin"], True)}" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>' if p.get("linkedin") else ""}<button class="pf-share" id="copyLink" type="button" data-title="{e(p["name"], True)}">Share</button></div></div>
+        <div class="pf-f"><span>Profile</span><div class="pf-row">{f'<a href="{e(p["linkedin"], True)}" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>' if p.get("linkedin") else ""}<button class="pf-share" id="copyLink" type="button" data-title="{e(p["name"], True)}" data-caption="{e(cap(p), True)}">Share</button></div></div>
         {sec(p.get('about'))}
       </div>
       <div class="pf-photo">{photo}</div>

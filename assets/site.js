@@ -209,13 +209,50 @@
 
   /* ---- profile page: share + copy link ---- */
   var copyBtn = $('copyLink');
-  if (copyBtn) copyBtn.addEventListener('click', function () {
-    var btn = this, url = location.href.split('#')[0];
-    function done() { btn.textContent = 'Link copied'; setTimeout(function () { btn.textContent = 'Share'; }, 1800); }
-    if (navigator.share) { navigator.share({ title: btn.getAttribute('data-title') + ' | Global Workforce Leaders', url: url }).catch(function () {}); return; }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, done);
-    else { var t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(t); done(); }
-  });
+  if (copyBtn) (function () {
+    var url = location.href.split('#')[0], name = copyBtn.getAttribute('data-title'), caption = copyBtn.getAttribute('data-caption') || name;
+    var NETS = {
+      linkedin: { label: 'LinkedIn', go: 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url) },
+      instagram: { label: 'Instagram', go: '' },
+      facebook: { label: 'Facebook', go: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url) }
+    };
+    var m = document.createElement('div');
+    m.className = 'sh-modal'; m.hidden = true;
+    m.innerHTML = '<div class="sh-box" role="dialog" aria-modal="true" aria-labelledby="shT"><button class="sh-x" type="button" aria-label="Close">&times;</button>' +
+      '<h2 id="shT">Share profile</h2><div class="sh-tabs" role="tablist"></div>' +
+      '<div class="sh-panel"><h3></h3><p class="sh-note"></p><textarea class="sh-text" rows="4" aria-label="Post text"></textarea>' +
+      '<div class="sh-act"><button class="sh-go" type="button"></button><button class="sh-copy" type="button">Copy text &amp; link</button></div></div></div>';
+    document.getElementById('papaya-lp').appendChild(m);
+    var tabs = m.querySelector('.sh-tabs'), cur = 'linkedin', ta = m.querySelector('.sh-text'), goB = m.querySelector('.sh-go'), cpB = m.querySelector('.sh-copy');
+    Object.keys(NETS).forEach(function (k) {
+      var t = document.createElement('button'); t.type = 'button'; t.setAttribute('role', 'tab'); t.dataset.k = k; t.textContent = NETS[k].label; tabs.appendChild(t);
+    });
+    function pick(k) {
+      cur = k;
+      [].forEach.call(tabs.children, function (t) { t.classList.toggle('on', t.dataset.k === k); t.setAttribute('aria-selected', t.dataset.k === k); });
+      m.querySelector('h3').textContent = NETS[k].label + ' post';
+      m.querySelector('.sh-note').textContent = k === 'instagram' ? 'Instagram has no web share link. Copy the text and link, then paste them into your post or story.' : 'Edit the text if you like, then share the link.';
+      ta.value = caption;
+      goB.style.display = NETS[k].go ? '' : 'none';
+      goB.textContent = 'Share link on ' + NETS[k].label;
+    }
+    function copy(txt, btn, label) {
+      function ok() { btn.textContent = 'Copied'; setTimeout(function () { btn.innerHTML = label; }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, ok);
+      else { var t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(t); ok(); }
+    }
+    function open() { m.hidden = false; pick(cur); m.querySelector('.sh-x').focus(); }
+    function close() { m.hidden = true; copyBtn.focus(); }
+    copyBtn.addEventListener('click', open);
+    tabs.addEventListener('click', function (e) { if (e.target.dataset.k) pick(e.target.dataset.k); });
+    goB.addEventListener('click', function () {
+      if (cur === 'linkedin' && navigator.clipboard) navigator.clipboard.writeText(ta.value + '\n' + url).catch(function () {});
+      window.open(NETS[cur].go, '_blank', 'noopener,noreferrer');
+    });
+    cpB.addEventListener('click', function () { copy(ta.value + '\n' + url, cpB, 'Copy text &amp; link'); });
+    m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('.sh-x')) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) close(); });
+  })();
 
   /* ---- home: category rows, each links to its own page ---- */
   var rowsEl = $('catsList');
