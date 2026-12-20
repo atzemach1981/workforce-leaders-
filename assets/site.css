@@ -813,3 +813,4 @@
 #papaya-lp .person .caption { padding: 14px 16px 22px; }
 @media (max-width: 900px) { #papaya-lp .person { flex-basis: 210px; width: 210px; } }
 #papaya-lp .person .photo img{object-position:center top}
+#papaya-lp .people{padding-top:0;border-top:0}
