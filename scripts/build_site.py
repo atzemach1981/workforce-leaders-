@@ -149,15 +149,12 @@ def home_body(base):
   <section class="hero">
     <canvas class="hero-bg" id="heroBg" aria-hidden="true"></canvas>
     <div class="hero-inner">
-      <div class="hero-badge">
-        <img class="line-top" src="assets/hero-line-top.svg" alt="" />
-        <p><span class="ln"><span style="--i:0">Global</span></span><span class="ln"><span style="--i:1">Workforce</span></span><span class="ln"><span style="--i:2">Leaders</span></span></p>
-        <img class="line-bottom" src="assets/hero-title-underline.svg" alt="" />
-      </div>
-      <div class="hero-copy">
-        <h1><span>The people shaping</span> <span>how global teams</span> <span>hire, pay, and grow</span></h1>
-        <p class="hero-sub">AI is reshaping HR, contingent talent is becoming core to workforce strategy, and "hiring globally" means something different than it did two years ago. These are the executives, operators, and researchers driving that change.</p>
-        <a class="hero-btn" href="#cats">View full 2026 list</a>
+      <div class="bm-box">
+        <div class="hero-badge bm-badge">
+          <img class="line-top" src="assets/hero-line-top.svg" alt="" />
+          <p><span class="ln"><span style="--i:0">Global</span></span><span class="ln"><span style="--i:1">Workforce</span></span><span class="ln"><span style="--i:2">Leaders</span></span></p>
+          <img class="line-bottom" src="assets/hero-title-underline.svg" alt="" />
+        </div>
       </div>
     </div>
   </section>
@@ -166,13 +163,11 @@ def home_body(base):
     <div class="people-track" id="peopleTrack"></div>
   </section>
 
-  <section class="bigmark" id="bigMark" aria-label="Global Workforce Leaders">
-    <div class="bm-box">
-      <div class="hero-badge bm-badge">
-        <img class="line-top" src="assets/hero-line-top.svg" alt="" />
-        <p><span class="ln"><span style="--i:0">Global</span></span><span class="ln"><span style="--i:1">Workforce</span></span><span class="ln"><span style="--i:2">Leaders</span></span></p>
-        <img class="line-bottom" src="assets/hero-title-underline.svg" alt="" />
-      </div>
+  <section class="lead">
+    <div class="lead-inner">
+      <h1><span>The people shaping</span> <span>how global teams</span> <span>hire, pay, and grow</span></h1>
+      <p class="hero-sub">AI is reshaping HR, contingent talent is becoming core to workforce strategy, and "hiring globally" means something different than it did two years ago. These are the executives, operators, and researchers driving that change.</p>
+      <a class="hero-btn" href="#cats">View full 2026 list</a>
     </div>
   </section>
 

@@ -761,3 +761,17 @@
 @media(max-width:1100px){#papaya-lp .bigmark{--s:2}}
 @media(max-width:800px){#papaya-lp .bigmark{--s:1.45}}
 @media(max-width:520px){#papaya-lp .bigmark{--s:.95}}
+
+/* hero = big animated logo; headline text sits below the people strip */
+#papaya-lp .hero{--s:2.7;min-height:0;padding:clamp(110px,12vw,170px) 2rem clamp(90px,10vw,140px)}
+#papaya-lp .hero-inner{display:flex;justify-content:center;max-width:none}
+#papaya-lp .hero .bm-box{width:calc(362px * var(--s));height:calc(212px * var(--s));max-width:100%}
+#papaya-lp .hero .bm-badge{margin:0;transform:scale(var(--s));transform-origin:top left}
+@media(max-width:1100px){#papaya-lp .hero{--s:2}}
+@media(max-width:800px){#papaya-lp .hero{--s:1.45;padding:90px 1.5rem 80px}#papaya-lp .hero .hero-badge{margin:0;transform:scale(var(--s))}}
+@media(max-width:520px){#papaya-lp .hero{--s:.95}}
+#papaya-lp .lead{background:var(--ink);padding:clamp(80px,10vw,150px) 2rem;position:relative}
+#papaya-lp .lead-inner{max-width:1208px;margin:0 auto}
+#papaya-lp .lead h1{font-size:clamp(44px,6.2vw,88px);font-weight:800;line-height:.98;letter-spacing:-.035em;margin:0;padding-bottom:.08em;color:#fff;-webkit-text-fill-color:#fff;background:none}
+#papaya-lp .lead h1 span{display:block;white-space:nowrap}
+@media(max-width:900px){#papaya-lp .lead h1 span{display:inline;white-space:normal}}
