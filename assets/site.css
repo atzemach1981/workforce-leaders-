@@ -720,3 +720,15 @@
 #papaya-lp .sh-act .sh-go:hover{background:#e6e6e6}
 #papaya-lp .sh-text{border-radius:16px;border-color:rgba(255,255,255,.3);background:#0b0b0b}
 #papaya-lp .sh-text:focus{outline:none;border-color:#fff}
+
+/* honoree header: no divider lines, LinkedIn capsule with logo */
+#papaya-lp .pf-co{border-bottom:0;padding-bottom:0;margin-bottom:36px}
+#papaya-lp .pf-bio{border-top:0;padding-top:8px}
+#papaya-lp .pf-row{gap:12px}
+#papaya-lp .pf-row .pf-li,#papaya-lp .pf-row .pf-share{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:none;text-decoration:none;border:1px solid #fff;margin:0;line-height:1}
+#papaya-lp .pf-row .pf-li{background:#fff;color:#000;border-bottom:1px solid #fff}
+#papaya-lp .pf-row .pf-li:hover{background:#e6e6e6}
+#papaya-lp .pf-row .pf-share{background:none;color:#fff;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+#papaya-lp .pf-row .pf-share:hover{background:#fff;color:#000}
+#papaya-lp .pf-f{margin-bottom:26px}
+#papaya-lp .pf-bio{padding-top:28px}
