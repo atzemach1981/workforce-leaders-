@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Put every honoree on a colour-gradient studio background (purple / magenta-orange / red-orange).
+"""Put every honoree on the soft pastel studio background (scripts/bg-soft.jpg).
 
 Run AFTER scripts/build_from_final.py (which writes the plain photos to assets/people/):
 
   python3 scripts/stylize_photos.py
 
 1. macOS Vision (scripts/cutout.swift, no network, no model download) cuts the person out of each photo.
-2. The cut-out is placed on one of three gradient backgrounds (chosen from the person's id, so it is stable).
+2. The cut-out is placed on scripts/bg-soft.jpg (stretched to 800x1000).
 3. assets/people/<id>.jpg is overwritten with the 800x1000 result. If Vision finds no person the plain photo is kept.
 Needs: macOS with swiftc, Pillow, numpy.
 """
@@ -46,6 +46,9 @@ BGS = [Image.fromarray(b.astype("uint8")) for b in (
 )]
 
 
+SOFT = Image.open(os.path.join(ROOT, 'scripts', 'bg-soft.jpg')).convert('RGB').resize((W, H), Image.LANCZOS)
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="gwl-")
     src, cut, exe = os.path.join(tmp, "src"), os.path.join(tmp, "cut"), os.path.join(tmp, "cutout")
@@ -69,7 +72,7 @@ def main():
             canvas = Image.new("RGBA", (box[2] - box[0], box[3] - box[1]), (0, 0, 0, 0))
             canvas.paste(p, (-box[0], -box[1])); p = canvas
         s = max(W / p.width, H / p.height); p = p.resize((round(p.width * s), round(p.height * s)), Image.LANCZOS)
-        bg = BGS[int(hashlib.md5(i.encode()).hexdigest(), 16) % 3].copy()
+        bg = SOFT.copy()
         y = 0 if p.height > H else H - p.height   # tall photo: keep the head; short photo: sit on the bottom edge
         bg.paste(p, ((W - p.width) // 2, y), p)
         bg.save(os.path.join(PEOPLE, i + ".jpg"), quality=88); done += 1
