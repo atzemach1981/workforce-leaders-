@@ -740,3 +740,8 @@
 #papaya-lp .pf-ev li{margin:0}
 #papaya-lp .pf-ev ol{margin:0 -12px}
 #papaya-lp .pf-ev li:hover{background:linear-gradient(90deg,rgba(110,18,48,1) 0%,rgba(110,18,48,0) 100%)}
+
+/* all photos: soft rounded corners */
+#papaya-lp .person .photo, #papaya-lp .card .photo, #papaya-lp .face, #papaya-lp .pf-photo, #papaya-lp .mm-p { border-radius: 14px; overflow: hidden; }
+#papaya-lp .pf-photo { border-radius: 18px; }
+#papaya-lp .pf-photo img, #papaya-lp .mm-p img, #papaya-lp .face img, #papaya-lp .card .photo img, #papaya-lp .person .photo img { border-radius: inherit; }
