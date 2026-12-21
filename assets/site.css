@@ -1025,3 +1025,10 @@
 
 /* primary buttons: lime with dark text */
 #papaya-lp .btn-primary { background: #C9F86F; color: var(--ink); -webkit-text-fill-color: var(--ink); }
+
+/* lead section: light background, dark text, dark button */
+#papaya-lp .lead { background: #F2F2EF; color: var(--ink); }
+#papaya-lp .lead h1 { color: var(--ink); -webkit-text-fill-color: var(--ink); }
+#papaya-lp .lead .hero-sub { color: var(--ink); font-weight: 400; }
+#papaya-lp .lead .hero-btn { background: var(--ink); color: #fff; -webkit-text-fill-color: #fff; }
+#papaya-lp .lead .hero-btn:hover { box-shadow: 0 10px 40px -8px rgba(24,5,12,.45); }
