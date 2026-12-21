@@ -303,7 +303,7 @@
       for (var i = 0; i < n; i++) { spawn(); active[i].age = rand(0, active[i].dur); }
     }
     function grid() {
-      ctx.strokeStyle = light ? 'rgba(8,21,35,0.07)' : 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1; ctx.beginPath();
+      ctx.strokeStyle = light ? 'rgba(24,5,12,0.07)' : 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1; ctx.beginPath();
       for (var x = 0; x <= cols; x++) { ctx.moveTo(x * CELL + .5, 0); ctx.lineTo(x * CELL + .5, H); }
       for (var y = 0; y <= rows; y++) { ctx.moveTo(0, y * CELL + .5); ctx.lineTo(W, y * CELL + .5); }
       ctx.stroke();
