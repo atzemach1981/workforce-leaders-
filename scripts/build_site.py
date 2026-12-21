@@ -60,6 +60,9 @@ def head(title, desc, base, page, site_url, path, image=None):
 {f'<meta property="og:image" content="{e(img, True)}" />' if img else ''}
 {f'<link rel="canonical" href="{e(canon, True)}" />' if canon else ''}
 <meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="{base}assets/favicon.svg?v={ver('favicon.svg')}" type="image/svg+xml" />
+<link rel="icon" href="{base}assets/favicon-32.png?v={ver('favicon-32.png')}" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="{base}assets/apple-touch-icon.png?v={ver('apple-touch-icon.png')}" />
 <link rel="stylesheet" href="{base}assets/site.css?v={ver("site.css")}" />
 </head>
 <body>
