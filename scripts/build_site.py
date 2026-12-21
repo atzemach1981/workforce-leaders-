@@ -43,7 +43,8 @@ def ver(name):
 
 
 def head(title, desc, base, page, site_url, path, image=None):
-    canon = (site_url + '/' + path) if site_url else None
+    clean = '' if path == 'index.html' else path[:-5] if path.endswith('.html') else path
+    canon = (site_url + '/' + clean) if site_url else None
     img = image and ((site_url + '/' + image) if site_url else base + image)
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -67,14 +68,14 @@ def head(title, desc, base, page, site_url, path, image=None):
 
 
 def header(base):
-    home = base + 'index.html'
+    home = '/'
     return f'''
   <header class="topnav">
     <div class="topnav-in">
       <a class="brand" href="{home}" aria-label="Global Workforce Leaders by Papaya Global — home"><span class="brand-in"><img class="bt" src="{base}assets/hero-line-top.svg?v={ver('hero-line-top.svg')}" alt=""><span class="bp">Global<br>Workforce<br>Leaders</span><img class="bb" src="{base}assets/hero-title-underline.svg?v={ver('hero-title-underline.svg')}" alt=""></span></a>
       <nav class="navlinks" id="navLinks" aria-label="Categories"></nav>
-      <a class="nav-link-ed" href="{base}methodology.html">Methodology</a>
-      <a class="nav-nom" href="{base}index.html#nominate">Nominate for 2027</a>
+      <a class="nav-link-ed" href="/methodology">Methodology</a>
+      <a class="nav-nom" href="/#nominate">Nominate for 2027</a>
       <div class="nav-search"><div class="search-wrap" id="searchWrap">
         <button class="search-btn" id="searchBtn" type="button" aria-label="Search leaders" aria-expanded="false" aria-controls="q">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -123,7 +124,7 @@ def footer(base):
   <footer class="legal">
     <div class="legal-in">
       <div class="legal-brand"><p class="by">Global Workforce Leaders 2026</p><p class="sel">Selected by <b>Papaya Global</b></p></div>
-      <nav class="legal-links" aria-label="Editorial pages"><span>Read</span><a href="{base}methodology.html">Methodology</a><a href="{base}press.html">Press</a><a href="{base}index.html#nominate">Nominate for 2027</a></nav>
+      <nav class="legal-links" aria-label="Editorial pages"><span>Read</span><a href="/methodology">Methodology</a><a href="/press">Press</a><a href="/#nominate">Nominate for 2027</a></nav>
     </div>
     <p class="legal-note">An editorial selection by Papaya Global. Inclusion reflects a review of public sources. It is not an endorsement by, partnership with, or employment relationship with Papaya Global, and no place on the list can be bought.</p>
   </footer>
@@ -200,7 +201,7 @@ def home_body(base):
         <div class="nm-card"><b>200</b><h3>Honorees</h3><p>Fifty leaders in each of four categories.</p></div>
         <div class="nm-card"><b>200</b><h3>Companies</h3><p>One honoree per company across the 2026 list.</p></div>
         <div class="nm-card"><b>944</b><h3>Sources</h3><p>Public sources behind the 200, listed in one place.</p></div>
-        <div class="nm-card"><b>4</b><h3>Categories</h3><p>Global, contingent, rising and AI workforce leaders.</p><a class="nm-link" href="methodology.html">Read the methodology <span aria-hidden="true">&rarr;</span></a></div>
+        <div class="nm-card"><b>4</b><h3>Categories</h3><p>Global, contingent, rising and AI workforce leaders.</p><a class="nm-link" href="/methodology">Read the methodology <span aria-hidden="true">&rarr;</span></a></div>
       </div>
     </div>
   </section>
@@ -211,7 +212,7 @@ def home_body(base):
         <span class="nm-kicker">Methodology</span>
         <h2 id="nmMethodT" class="nm-h">How the 200 were selected</h2>
         <p>Every honoree was reviewed against the same standard: a current role, a public record, and evidence that belongs to the person rather than only to their company. The 200 are listed alphabetically within each category. There is no ranking.</p>
-        <a class="nm-link" href="methodology.html">Read full methodology <span aria-hidden="true">&rarr;</span></a>
+        <a class="nm-link" href="/methodology">Read full methodology <span aria-hidden="true">&rarr;</span></a>
       </div>
       <ol class="nm-steps">
         <li><span class="nm-n">1</span><div><h3>A current seat</h3><p>A present role leading people, workforce, contingent talent or global payroll at their organization.</p></div></li>
@@ -228,7 +229,7 @@ def cat_body(base):
   <section class="directory" id="directory">
     <div class="cat-bg" aria-hidden="true"><canvas class="hero-bg" id="catBg"></canvas></div>
     <div class="directory-inner">
-    <nav class="cat-nav" aria-label="Category navigation"><a class="back" href="{base}index.html#cats">&larr;&nbsp; All categories</a><a class="back next-cat" href="#">Next category &nbsp;&rarr;</a></nav>
+    <nav class="cat-nav" aria-label="Category navigation"><a class="back" href="/#cats">&larr;&nbsp; All categories</a><a class="back next-cat" href="#">Next category &nbsp;&rarr;</a></nav>
     <h1 class="cat-title" id="dirTitle"></h1>
     <div class="cat-meta">
       <div class="cat-l">
@@ -240,7 +241,7 @@ def cat_body(base):
     <hr class="cat-hr">
     <div class="filters"><div class="regions" id="regions"></div></div>
     <div class="cards" id="cards"></div>
-    <nav class="cat-nav cat-nav-end" aria-label="Category navigation"><a class="back" href="{base}index.html#cats">&larr;&nbsp; All categories</a><a class="back next-cat" href="#">Next category &nbsp;&rarr;</a></nav>
+    <nav class="cat-nav cat-nav-end" aria-label="Category navigation"><a class="back" href="/#cats">&larr;&nbsp; All categories</a><a class="back next-cat" href="#">Next category &nbsp;&rarr;</a></nav>
     <div class="note">
     <div class="note-inner">
       <p><strong>How this list was built &mdash;</strong> each name reflects publicly available information connected to workforce strategy, contingent talent, AI in HR, or global people operations. Inclusion reflects visibility, not an endorsement of or partnership with Papaya Global.</p>
@@ -284,7 +285,7 @@ def mates_html(base, lst):
     for q in lst:
         img = (f'<img src="{base}{q["photo"]}" alt="" loading="lazy">' if q.get('photo') else '')
         sub = ', '.join(x for x in (q.get('title'), q.get('company')) if x)
-        cards += (f'<a class="mm" href="{base}leader/{q["id"]}.html"><span class="mm-p">{img}</span>'
+        cards += (f'<a class="mm" href="/leader/{q["id"]}"><span class="mm-p">{img}</span>'
                   f'<strong>{e(q["name"])}</strong><span>{e(sub)}</span></a>')
     return f'<section class="pf-more" aria-labelledby="mrT"><h2 id="mrT">More in this sector</h2><div class="mm-grid">{cards}</div></section>'
 
@@ -313,7 +314,7 @@ def profile_body(p, memberships, mates=()):
   <section class="directory" id="directory">
     <div class="cat-bg" aria-hidden="true"><canvas class="hero-bg" id="catBg"></canvas></div>
     <div class="directory-inner">
-    <nav class="cat-nav" aria-label="Back"><a class="back" href="{base}{first[1]}">&larr;&nbsp; {e(p.get('sector') or first[0])} honorees</a><a class="back" href="{base}index.html#cats">All categories</a></nav>
+    <nav class="cat-nav" aria-label="Back"><a class="back" href="{first[1]}">&larr;&nbsp; {e(p.get('sector') or first[0])} honorees</a><a class="back" href="/#cats">All categories</a></nav>
     <article class="pf">
       <div class="pf-body">
         <h1 class="pf-name">{e(p["name"])}</h1>
@@ -356,7 +357,7 @@ def main():
     for cat, label in CATS:
         for p in D.get(cat, []):
             people.setdefault(p['id'], p)
-            member.setdefault(p['id'], []).append((label, f'category/{cat}.html'))
+            member.setdefault(p['id'], []).append((label, f'/category/{cat}'))
 
     ALL_PEOPLE.extend(people.values())
     for pid, p in people.items():

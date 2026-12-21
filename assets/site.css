@@ -1074,3 +1074,8 @@
 #papaya-lp .lead-film video { opacity: 1; }
 #papaya-lp .lead-film .film-cover { cursor: pointer; background: linear-gradient(0deg, rgba(24,5,12,.55) 0%, rgba(24,5,12,0) 45%); z-index: 1; }
 #papaya-lp .lead-film .film-play { z-index: 2; cursor: pointer; }
+
+/* hero: fills the first screen, content centred vertically */
+#papaya-lp .hero { min-height: calc(100svh - 72px); display: flex; align-items: center; justify-content: center; padding-top: 40px; padding-bottom: 40px; }
+#papaya-lp .hero .hero-inner { width: 100%; }
+@media (max-width: 800px) { #papaya-lp .hero { min-height: calc(100svh - 64px); } }

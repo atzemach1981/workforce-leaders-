@@ -3,8 +3,8 @@
   var $ = function (id) { return root.querySelector('#' + id); };
   /* each page sets window.PAGE = { type: 'home' | 'cat' | 'profile', base: '' or '../', cat, id } (see scripts/build_site.py) */
   var PAGE = window.PAGE || { type: 'home', base: '' }, BASE = PAGE.base || '';
-  function catUrl(k) { return BASE + 'category/' + k + '.html'; }
-  function leaderUrl(id) { return BASE + 'leader/' + id + '.html'; }
+  function catUrl(k) { return '/category/' + k; }
+  function leaderUrl(id) { return '/leader/' + id; }
 
   /* ---- motion helpers ---- */
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
