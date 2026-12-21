@@ -983,3 +983,8 @@
 #papaya-lp .film-poster-mark { transform: scale(var(--fs, 1.15)) translateY(-118px); }
 
 #papaya-lp a.cat-def, #papaya-lp .ed-txt a.cat-def, #papaya-lp .ed-sub a.cat-def, #papaya-lp .ev-foot a.cat-def { text-decoration: none; }
+
+/* numbers section: site background (no pink/grey) + the hero digit-grid animation behind, transparent */
+#papaya-lp .nm-stats { background: var(--ink); color: #fff; }
+#papaya-lp .nm-stats .hero-bg { opacity: .85; }
+#papaya-lp .nm-stats .nm-h { color: #fff; }
