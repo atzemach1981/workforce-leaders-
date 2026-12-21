@@ -1,0 +1,19 @@
+papaya-for-ai-experts/index.html
+  s_7617f26f9b8209::t_a04cdf591ac47e 1-1295
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "64835b08eab3805d4d76f446d8c2f8fcd5c68a01",
+  "prompts": {},
+  "sessions": {
+    "s_7617f26f9b8209": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d563c4e6-10d7-47e1-953b-993f47c59133",
+        "model": "unknown"
+      },
+      "human_author": "Amit Tzemach <amittz@papayaglobal.com>"
+    }
+  }
+}
