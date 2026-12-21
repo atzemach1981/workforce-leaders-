@@ -5,7 +5,7 @@
   category/<key>.html           one page per category (4)
   leader/<id>.html              one page per honoree
 
-Run after scripts/build_leaders.py (which rebuilds assets/leaders.js):
+Run after scripts/build_from_cms.py (which rebuilds assets/leaders.js):
   python3 scripts/build_site.py [--site-url https://example.com/workforce-leaders]
 
 --site-url (no trailing slash) makes canonical and og:image URLs absolute, which
@@ -286,7 +286,8 @@ def mates_html(base, lst):
         return ''
     cards = ''
     for q in lst:
-        img = (f'<img src="{base}{q["photo"]}" alt="" loading="lazy">' if q.get('photo') else '')
+        img = (f'<img src="{base}{q["photo"]}" alt="" loading="lazy">' if q.get('photo')
+               else '<span class="initials">' + e(''.join(w[0] for w in q['name'].split())[:2]) + '</span>')
         sub = ', '.join(x for x in (q.get('title'), q.get('company')) if x)
         cards += (f'<a class="mm" href="/leader/{q["id"]}"><span class="mm-p">{img}</span>'
                   f'<strong>{e(q["name"])}</strong><span>{e(sub)}</span></a>')

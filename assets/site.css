@@ -1079,3 +1079,11 @@
 #papaya-lp .hero { min-height: calc(100svh - 72px); display: flex; align-items: center; justify-content: center; padding-top: 40px; padding-bottom: 40px; }
 #papaya-lp .hero .hero-inner { width: 100%; }
 @media (max-width: 800px) { #papaya-lp .hero { min-height: calc(100svh - 64px); } }
+
+/* no photo anywhere: plum gradient + initials (related cards, profile photo, category row faces) */
+#papaya-lp .mm-p:has(.initials), #papaya-lp .pf-photo:has(.initials), #papaya-lp .face:has(> .initials) { background: linear-gradient(150deg, #6B1D3F 0%, #9A2F63 100%); display: flex; align-items: center; justify-content: center; }
+#papaya-lp .mm:nth-child(3n+2) .mm-p:has(.initials) { background: linear-gradient(210deg, #9A2F63 0%, #6B1D3F 70%, #18050C 100%); }
+#papaya-lp .mm:nth-child(3n) .mm-p:has(.initials) { background: radial-gradient(90% 90% at 80% 10%, #9A2F63 0%, rgba(154,47,99,0) 60%), linear-gradient(160deg, #6B1D3F 0%, #18050C 100%); }
+#papaya-lp .mm-p .initials, #papaya-lp .pf-photo .initials { font-size: clamp(56px, 7vw, 120px); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: #F4FFE0; -webkit-text-fill-color: #F4FFE0; }
+#papaya-lp .face > .initials { font-size: 40px; font-weight: 800; letter-spacing: -.03em; color: #F4FFE0; }
+#papaya-lp .mm .mm-p > .initials { font-size: clamp(40px, 4.5vw, 72px); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: #F4FFE0; -webkit-text-fill-color: #F4FFE0; margin: 0; opacity: 1; }
