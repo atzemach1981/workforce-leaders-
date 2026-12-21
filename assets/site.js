@@ -31,34 +31,26 @@
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); cardIO.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -40px 0px', threshold: 0.05 });
   }
-  /* ---- carousel (right-to-left; list rendered twice for a seamless loop) ---- */
-  /* carousel: a hand-picked set of people (ids from assets/leaders.js) */
-  var FEATURED_IDS = ['hayden-brown', 'josh-bersin', 'jennifer-morgan', 'jacqui-canney', 'kelly-jones', 'nathalie-scardino', 'josh-reeves'];
-  var featured = (function () {
-    var L = window.LEADERS || {}, pool = {};
-    function add(list) { (list || []).forEach(function (p) { if (!pool[p.id]) pool[p.id] = p; }); }
-    add(L.global); add(L.rising); add(L.watchlist);
-    Object.keys(L.aiops || {}).forEach(function (k) { add(L.aiops[k]); });
-    var list = FEATURED_IDS.map(function (id) { return pool[id]; }).filter(Boolean);
-    Object.keys(pool).sort().forEach(function (id) {  /* top up with people who have a photo */
-      if (list.length < 8 && pool[id].photo && list.indexOf(pool[id]) < 0) list.push(pool[id]);
-    });
-    return list;
-  })();
+  /* ---- flagship company logo strip (home): logos are listed in the page; the track is duplicated once for a seamless loop ---- */
   var track = $('peopleTrack');
-  function tile(p, hidden) {
-    var d = document.createElement('a');
-    d.className = 'person';
-    d.href = leaderUrl(p.id);
-    if (hidden) { d.setAttribute('aria-hidden', 'true'); d.tabIndex = -1; } else d.setAttribute('aria-label', p.name + ', ' + p.company);
-    d.innerHTML = '<div class="photo">' + (p.photo ? '<img src="' + p.photo + '" alt="">' : '') + '</div>' +
-      '<div class="caption"><strong>' + p.name + '</strong><span>' + p.company + '</span></div>';
-    return d;
-  }
-  if (track) [false, true].forEach(function (h) { featured.forEach(function (p) { track.appendChild(tile(p, h)); }); });
+  if (track && !track.dataset.looped) { track.innerHTML += track.innerHTML; track.dataset.looped = '1'; track.querySelectorAll('img').forEach(function (im, i) { if (i >= track.children.length / 2) im.alt = ''; }); }
 
-  var bm = $('bigMark');
-  if (bm) { if ('IntersectionObserver' in window) new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { bm.classList.add('in'); o.disconnect(); } }, { threshold: .35 }).observe(bm); else bm.classList.add('in'); }
+  /* ---- count-up numbers (By the numbers) ---- */
+  (function () {
+    var nums = root.querySelectorAll('.nm-card b'); if (!nums.length) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function run(el) {
+      var end = parseInt(el.getAttribute('data-n'), 10), t0 = null, dur = 1400;
+      function step(ts) { if (!t0) t0 = ts; var k = Math.min((ts - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(end * e); if (k < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    }
+    [].forEach.call(nums, function (el) { el.setAttribute('data-n', el.textContent.trim()); if (!reduce) el.textContent = '0'; });
+    if (reduce) return;
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { run(x.target); io.unobserve(x.target); } }); }, { threshold: 0.4 });
+      [].forEach.call(nums, function (el) { io.observe(el); });
+    } else { [].forEach.call(nums, function (el) { el.textContent = el.getAttribute('data-n'); }); }
+  })();
 
   /* ---- directory ---- */
   var categories = [
