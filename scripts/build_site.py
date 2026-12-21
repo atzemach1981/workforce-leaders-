@@ -71,7 +71,7 @@ def header(base):
     return f'''
   <header class="topnav">
     <div class="topnav-in">
-      <a class="brand" href="{home}" aria-label="Global Workforce Leaders by Papaya Global — home"><span class="brand-in"><img class="bt" src="{base}assets/hero-line-top.svg" alt=""><span class="bp">Global<br>Workforce<br>Leaders</span><img class="bb" src="{base}assets/hero-title-underline.svg" alt=""></span></a>
+      <a class="brand" href="{home}" aria-label="Global Workforce Leaders by Papaya Global — home"><span class="brand-in"><img class="bt" src="{base}assets/hero-line-top.svg?v={ver('hero-line-top.svg')}" alt=""><span class="bp">Global<br>Workforce<br>Leaders</span><img class="bb" src="{base}assets/hero-title-underline.svg?v={ver('hero-title-underline.svg')}" alt=""></span></a>
       <nav class="navlinks" id="navLinks" aria-label="Categories"></nav>
       <a class="nav-link-ed" href="{base}methodology.html">Methodology</a>
       <a class="nav-nom" href="{base}index.html#nominate">Nominate for 2027</a>
@@ -152,7 +152,7 @@ def page(path, title, desc, body, page_cfg, site_url, image=None):
 
 
 def home_body(base):
-    return '''
+    return ('''
   <section class="hero">
     <canvas class="hero-bg" id="heroBg" aria-hidden="true"></canvas>
     <div class="hero-inner">
@@ -160,9 +160,9 @@ def home_body(base):
         <p class="hero-edition"><span>The 2026 Edition</span></p>
         <div class="bm-box">
           <div class="hero-badge bm-badge">
-            <img class="line-top" src="assets/hero-line-top.svg" alt="" />
+            <img class="line-top" src="assets/hero-line-top.svg?v=@@LT@@" alt="" />
             <p><span class="ln"><span style="--i:0">Global</span></span><span class="ln"><span style="--i:1">Workforce</span></span><span class="ln"><span style="--i:2">Leaders</span></span></p>
-            <img class="line-bottom" src="assets/hero-title-underline.svg" alt="" />
+            <img class="line-bottom" src="assets/hero-title-underline.svg?v=@@UL@@" alt="" />
           </div>
         </div>
         <p class="hero-selected"><span>Selected by</span> <b>Papaya Global</b></p>
@@ -215,7 +215,7 @@ def home_body(base):
       </ol>
     </div>
   </section>
-'''
+''').replace('@@LT@@', ver('hero-line-top.svg')).replace('@@UL@@', ver('hero-title-underline.svg'))
 
 
 def cat_body(base):
