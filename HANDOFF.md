@@ -13,7 +13,7 @@ Static site, no framework. 1 home page, 4 category pages (`category/`), 200 hono
 | `assets/logos/strip/`, `assets/logos/companies/` | Logo strip on the home page, company logos on honoree pages. |
 | `assets/film/` | The 2026 film and its poster frame (home page). |
 | `assets/favicon*`, `assets/apple-touch-icon.png` | Tab icons. |
-| `assets/nominate-config.js` | HubSpot `portalId` / `formId` for the Nominate for 2027 form (still empty). |
+| `assets/nominate-config.js` | HubSpot `portalId` / `formId` for the Nominate for 2027 form (connected to the Papaya HubSpot form). |
 | `source/` | Private inputs, never committed: `Workforce_Leaders_2026_Website_CMS.xlsx` (has emails and CRM data: do not share) and `Profile Pictures/`. |
 | `scripts/` | `build_from_cms.py` (xlsx -> `assets/leaders.js`, links photos), `build_site.py` (pages). |
 
