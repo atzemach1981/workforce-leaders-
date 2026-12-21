@@ -187,7 +187,7 @@ def home_body(base):
   <section class="cats" id="cats" aria-label="Categories"><div class="cats-bg" aria-hidden="true"><canvas class="hero-bg" id="rowsBg"></canvas></div><h2 class="cats-title">Meet the Papaya Global Workforce Leaders</h2><div class="cats-list" id="catsList"></div></section>
 
   <section class="nm-stats" aria-labelledby="nmStatsT">
-    <canvas class="hero-bg" id="numBg" aria-hidden="true"></canvas>
+    <canvas class="hero-bg" id="numBg" data-tone="light" aria-hidden="true"></canvas>
     <div class="nm-wrap">
       <span class="nm-kicker">By the numbers</span>
       <h2 id="nmStatsT" class="nm-h">The 2026 list at a glance</h2>

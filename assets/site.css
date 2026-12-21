@@ -1000,3 +1000,28 @@
     radial-gradient(60% 70% at 92% 0%, rgba(24,5,12,.9) 0%, rgba(24,5,12,0) 70%),
     #2A0A17;
 }
+
+/* lead button: pure white, dark text */
+#papaya-lp .hero-btn { background: #fff; color: #18050C; -webkit-text-fill-color: #18050C; }
+#papaya-lp .hero-btn:hover { box-shadow: 0 10px 40px -8px rgba(255,255,255,.45); }
+
+/* numbers section: light background, dark cards */
+#papaya-lp .nm-stats { background: #F2F2EF; color: var(--ink); }
+#papaya-lp .nm-stats .hero-bg { opacity: 1; }
+#papaya-lp .nm-stats .nm-h { color: var(--ink); }
+#papaya-lp .nm-stats .nm-kicker { color: #6B1D3F; }
+#papaya-lp .nm-stats .nm-card { background: var(--ink); }
+#papaya-lp .nm-stats .nm-card h3 { color: #fff; }
+#papaya-lp .nm-stats .nm-card p { color: rgba(255,255,255,.72); }
+#papaya-lp .nm-stats .nm-link { color: #fff; }
+#papaya-lp .nm-stats .nm-link:hover { color: #C9F86F; }
+
+/* methodology steps: dark boxes, light text, lime numbers */
+#papaya-lp .nm-steps li { background: var(--ink); }
+#papaya-lp .nm-steps h3 { color: #fff; }
+#papaya-lp .nm-steps p { color: rgba(255,255,255,.72); }
+#papaya-lp .nm-n { background: #C9F86F; color: var(--ink); }
+#papaya-lp .nm-method .nm-kicker { color: #6B1D3F; }
+
+/* primary buttons: lime with dark text */
+#papaya-lp .btn-primary { background: #C9F86F; color: var(--ink); -webkit-text-fill-color: var(--ink); }
