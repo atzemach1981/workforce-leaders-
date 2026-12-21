@@ -419,15 +419,12 @@
         var ok = f.type === 'checkbox' ? f.checked : f.value.trim() && (f.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value.trim()));
         f.classList.toggle('bad', !ok); if (!ok) bad.push(f);
       });
-      var li = nf.elements.nominee_linkedin;
-      if (li.value.trim() && !/^https?:\/\//i.test(li.value.trim())) { li.classList.add('bad'); bad.push(li); }
       if (bad.length) { msg.className = 'nom-msg err'; msg.textContent = 'Please complete the highlighted fields.'; bad[0].focus(); return; }
       if (nf.elements.website.value) return;                       /* honeypot: bots fill this */
       if (!CFG.portalId || !CFG.formId) { msg.className = 'nom-msg err'; msg.textContent = 'This form is not connected yet.'; return; }
-      var names = nf.elements.your_name.value.trim().split(/\s+/), fields = [];
+      var fields = [];
       function add(n, v) { if (v && String(v).trim()) fields.push({ name: n, value: String(v).trim() }); }
-      add('firstname', names[0]); add('lastname', names.slice(1).join(' '));
-      ['email', 'company', 'nominee_name', 'nominee_title', 'nominee_company', 'nominee_linkedin', 'nominee_category', 'nominee_reason'].forEach(function (n) { add(n, nf.elements[n].value); });
+      (CFG.fields || ['firstname', 'lastname', 'email', 'your_email']).forEach(function (n) { if (nf.elements[n]) add(n, nf.elements[n].value); });
       sub.disabled = true; msg.className = 'nom-msg'; msg.textContent = 'Sending...';
       fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + CFG.portalId + '/' + CFG.formId, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
