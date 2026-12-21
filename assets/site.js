@@ -320,9 +320,9 @@
         if (k.tick >= k.every) { k.tick = 0; k.d = pick(); }
         if (k.age >= k.dur) { active.splice(i, 1); continue; }
         var env = Math.sin(Math.PI * (k.age / k.dur)) * k.a;      /* fade in, fade out */
-        ctx.fillStyle = 'rgba(255,57,36,' + ((light ? 0.07 : 0.10) * env) + ')';
+        ctx.fillStyle = 'rgba(45,226,176,' + ((light ? 0.07 : 0.10) * env) + ')';
         ctx.fillRect(k.c * CELL + 1, k.r * CELL + 1, CELL - 1, CELL - 1);
-        ctx.fillStyle = light ? 'rgba(255,57,36,' + (0.5 * env) + ')' : 'rgba(252,238,255,' + (0.35 * env) + ')';
+        ctx.fillStyle = light ? 'rgba(45,226,176,' + (0.5 * env) + ')' : 'rgba(230,255,246,' + (0.35 * env) + ')';
         ctx.fillText(k.d, k.c * CELL + CELL / 2, k.r * CELL + CELL / 2);
       }
       while (active.length < target) spawn();
