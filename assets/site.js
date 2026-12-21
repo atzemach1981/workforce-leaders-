@@ -31,9 +31,13 @@
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); cardIO.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -40px 0px', threshold: 0.05 });
   }
-  /* ---- flagship company logo strip (home): logos are listed in the page; the track is duplicated once for a seamless loop ---- */
+  /* ---- flagship company logo strip (home): logos are listed in index.html; the track is duplicated once for a seamless loop ---- */
   var track = $('peopleTrack');
   if (track && !track.dataset.looped) { track.innerHTML += track.innerHTML; track.dataset.looped = '1'; track.querySelectorAll('img').forEach(function (im, i) { if (i >= track.children.length / 2) im.alt = ''; }); }
+
+  var bm = $('bigMark');
+  if (bm) { if ('IntersectionObserver' in window) new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { bm.classList.add('in'); o.disconnect(); } }, { threshold: .35 }).observe(bm); else bm.classList.add('in'); }
+
 
   /* ---- count-up numbers (By the numbers) ---- */
   (function () {
@@ -54,32 +58,22 @@
 
   /* ---- directory ---- */
   var categories = [
-    { key: 'global', label: 'Global Workforce & Contingent Leaders', count: 51 },
-    { key: 'aiops', label: 'AI & People Operations', count: 340 },
-    { key: 'rising', label: 'Rising Stars & Disruptors', count: 54 },
-    { key: 'watchlist', label: 'Workforce Leaders Watchlist', count: 57 }
+    { key: 'global', label: 'Global Workforce Leaders', count: 50 },
+    { key: 'contingent', label: 'Contingent Workforce Leaders', count: 50 },
+    { key: 'rising', label: 'Workforce Disruptors & Rising Stars', count: 50 },
+    { key: 'ai', label: 'AI Workforce Leaders', count: 50 }
   ];
-  var regions = [
-    { key: 'global', label: 'Global', count: 51 }, { key: 'israel', label: 'Israel', count: 57 },
-    { key: 'apac', label: 'APAC', count: 60 }, { key: 'neurope', label: 'Northern Europe', count: 66 },
-    { key: 'gcc', label: 'GCC', count: 51 }, { key: 'latam', label: 'Latin America', count: 55 }
-  ];
-  /* data comes from assets/leaders.js (generated from the spreadsheet) */
-  var D = window.LEADERS || { global: [], rising: [], watchlist: [], aiops: {} };
-  var byCat = { global: D.global || [], rising: D.rising || [], watchlist: D.watchlist || [] };
-  var aiops = D.aiops || {};
-  regions.forEach(function (r) { r.count = (aiops[r.key] || []).length; });
-  categories.forEach(function (c) {
-    c.count = c.key === 'aiops' ? regions.reduce(function (n, r) { return n + r.count; }, 0) : (byCat[c.key] || []).length;
-  });
+  /* data comes from assets/leaders.js (generated from the enriched 2026 dataset: 4 categories x 50) */
+  var D = window.LEADERS || {};
+  var byCat = {};
+  categories.forEach(function (c) { byCat[c.key] = D[c.key] || []; c.count = byCat[c.key].length; });
 
   var CATINFO = {
-    global: { tag: 'Setting the standard for borderless, contingent workforces.', desc: 'These leaders run workforce models that span countries, entities and employment types, and are asked to keep them compliant, fast and human at the same time.\n\nThe work that earns a place here is structural: global hiring that holds up outside the home market, contingent talent treated as core strategy, and operations that stay legible as headcount scales.' },
-    aiops: { tag: 'Rebuilding how people teams plan, pay and manage with AI.', desc: 'AI is moving from pilot to practice in HR. These are the operators, researchers and executives putting it into real people operations, region by region.\n\nBrowse by region to see who is shaping the shift in your market.' },
-    rising: { tag: 'The newer voices challenging how global hiring gets done.', desc: 'Founders, operators and thinkers who are early in their influence and already changing the conversation about work, talent and pay.' },
-    watchlist: { tag: 'The names we are watching as workforce strategy shifts.', desc: 'People whose public work on workforce strategy, contingent talent and AI in HR makes them worth following, even where they are not yet on the main lists.' }
+    global: { tag: 'The senior leaders steering how global organizations hire, pay and grow.', desc: 'Chief people officers, CHROs and senior workforce leaders at global technology companies and enterprises. Their decisions shape workforce strategy at scale: how people are hired across borders, how teams are organized, and how pay, culture and skills keep pace with AI.\n\nThey are selected for a current senior seat and for public work that shows how they think about the workforce, traced to sources a reader can open.' },
+    contingent: { tag: 'The specialists who made contingent talent core to workforce strategy.', desc: 'Leaders of contingent, extended and external workforce programs, and the procurement and talent leaders who run them. They decide how organizations source, manage, classify and pay the people who work outside the employee line.\n\nThey are selected for hands-on ownership of contingent workforce strategy and for a public record of that work.' },
+    rising: { tag: 'The operators changing how global payroll and people operations get done.', desc: 'Global payroll leaders and senior operators in people operations, HR operations, talent acquisition and total rewards. They are not always the most senior names in the room, but they are the ones rebuilding the processes that make global work run.\n\nThey are selected for visible, practical impact and for fresh public work in 2025 and 2026.' },
+    ai: { tag: 'The people leaders building the workforce inside AI companies.', desc: 'Chief people officers and people leaders at frontier AI labs, AI product companies, robotics firms and enterprise AI companies. They hire and organize the teams building AI, and they bring AI into how their own organizations work.\n\nThey are selected for a current people leadership seat at an AI company and for public work that connects people strategy with AI.' }
   };
-  var NAVLABEL = { global: 'Global Leaders', aiops: 'AI & People Ops', rising: 'Rising Stars', watchlist: 'Watchlist' };
   var navEl = $('navLinks');
   navEl.innerHTML = '<div class="dd" id="dd"><button class="dd-btn" id="ddBtn" type="button" aria-haspopup="true" aria-expanded="false">Categories<svg viewBox="0 0 12 8" width="12" height="8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>' +
     '<div class="dd-panel" role="menu">' + categories.map(function (c) {
@@ -97,54 +91,32 @@
     var on = PAGE.type === 'cat';
     [].forEach.call(navEl.querySelectorAll('.dd-panel a'), function (a) { a.classList.toggle('active', on && a.getAttribute('data-k') === state.cat); });
   }
-  var state = { cat: PAGE.cat || 'global', region: 'global' };
-  if (PAGE.type === 'cat' && state.cat === 'aiops') {
-    var hr = decodeURIComponent(location.hash.replace('#', ''));
-    if (regions.some(function (r) { return r.key === hr; })) state.region = hr;
-  }
+  var state = { cat: PAGE.cat || 'global' };
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
   /* profile ids (name slugs) that get the "New" badge; add the ids of recent additions here */
   var NEW = [];
-  function buildList(cat, region) {
-    var title, list;
-    if (cat === 'aiops') {
-      var r = regions.filter(function (x) { return x.key === region; })[0];
-      title = 'AI & People Operations — ' + r.label; list = aiops[region] || [];
-    } else {
-      var c = categories.filter(function (x) { return x.key === cat; })[0];
-      title = c.label; list = byCat[cat] || [];
-    }
+  function buildList(cat) {
+    var c = categories.filter(function (x) { return x.key === cat; })[0] || categories[0];
+    var list = byCat[c.key] || [];
     list.forEach(function (p) { p.isNew = NEW.indexOf(p.id) > -1; });
-    return { title: title, count: list.length, list: list };
+    return { title: c.label, count: list.length, list: list };
   }
 
   /* every real profile, for search */
   var ALL = null;
   function allProfiles() {
     if (ALL) return ALL;
-    var seen = {}; ALL = [];
-    categories.forEach(function (c) {
-      (c.key === 'aiops' ? regions : [{ key: 'global' }]).forEach(function (r) {
-        buildList(c.key, r.key).list.forEach(function (p) {
-          if (seen[p.id]) return;
-          seen[p.id] = 1; ALL.push(p);
-        });
-      });
-    });
+    ALL = [];
+    categories.forEach(function (c) { buildList(c.key).list.forEach(function (p) { ALL.push(p); }); });
     return ALL;
   }
 
   /* ---- category page: honoree cards (each card is a link to that person's own page) ---- */
   function render() {
-    var rg = $('regions'); if (!rg) return;
-    var isAi = state.cat === 'aiops';
-    rg.className = 'regions' + (isAi ? ' show' : '');
-    rg.innerHTML = regions.map(function (r) {
-      return '<button class="region' + (r.key === state.region ? ' active' : '') + '" aria-pressed="' + (r.key === state.region) + '" data-region="' + r.key + '">' + esc(r.label) + '</button>';
-    }).join('');
-    var data = buildList(state.cat, state.region), count = data.count, list = data.list;
-    $('dirTitle').innerHTML = esc(data.title).replace(/^Global Workforce /, 'Global Workforce<br>').replace(/^AI &amp; People /, 'AI &amp; People<br>').replace(/^Workforce Leaders /, 'Workforce Leaders<br>');
+    if (!$('dirTitle')) return;
+    var data = buildList(state.cat), count = data.count, list = data.list;
+    $('dirTitle').innerHTML = esc(data.title).replace(/^Global Workforce /, 'Global Workforce<br>').replace(/^Contingent Workforce /, 'Contingent Workforce<br>').replace(/^Workforce Disruptors /, 'Workforce Disruptors<br>').replace(/^AI Workforce /, 'AI Workforce<br>');
     var ci = CATINFO[state.cat] || {};
     var ni = (categories.map(function (c) { return c.key; }).indexOf(state.cat) + 1) % categories.length;
     [].forEach.call(root.querySelectorAll('.next-cat'), function (a) { a.href = catUrl(categories[ni].key); });
@@ -160,14 +132,7 @@
       });
     }
   }
-  if (PAGE.type === 'cat') {
-    render();
-    $('regions').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-region]'); if (!b) return;
-      state.region = b.getAttribute('data-region'); render();
-      try { history.replaceState(null, '', '#' + state.region); } catch (e) {}
-    });
-  }
+  if (PAGE.type === 'cat') render();
 
   /* ---- search: results drop down under the field and link to each person's page ---- */
   var sWrap = $('searchWrap'), sBtn = $('searchBtn'), sInput = $('q'), sRes = $('searchRes');
@@ -250,15 +215,16 @@
   /* ---- home: category rows, each links to its own page ---- */
   var rowsEl = $('catsList');
   function faces(key) {
-    var pool = key === 'aiops' ? [].concat.apply([], regions.map(function (r) { return aiops[r.key] || []; })) : (byCat[key] || []);
-    return pool.filter(function (p) { return p.photo; }).slice(0, 3);
+    var pool = byCat[key] || [];
+    var withPhoto = pool.filter(function (p) { return p.photo; });
+    return withPhoto.length ? withPhoto.slice(0, 3) : pool.slice(0, 3);
   }
   var ARROW = '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 58L58 2M6 2h52v52"/></svg>';
-  var TAGS = { global: CATINFO.global.tag, aiops: CATINFO.aiops.tag, rising: CATINFO.rising.tag, watchlist: CATINFO.watchlist.tag };
+  var TAGS = { global: CATINFO.global.tag, contingent: CATINFO.contingent.tag, rising: CATINFO.rising.tag, ai: CATINFO.ai.tag };
   if (rowsEl) {
     rowsEl.innerHTML = categories.map(function (c, i) {
       return '<div class="row' + (i === 0 ? ' active' : '') + '" data-key="' + c.key + '"><span class="row-n">0' + (i + 1) + '</span><h3 class="row-t">' + esc(c.label) + '</h3>' +
-        '<div class="row-faces">' + faces(c.key).map(function (p) { return '<span class="face"><img src="' + p.photo + '" alt="" loading="lazy"></span>'; }).join('') + '</div>' +
+        '<div class="row-faces">' + faces(c.key).map(function (p) { return '<span class="face">' + (p.photo ? '<img src="' + p.photo + '" alt="" loading="lazy">' : (p.companyLogo ? '<span class="face-logo"><img class="co-logo" src="' + BASE + p.companyLogo + '" alt="' + esc(p.company) + '" loading="lazy"><span class="face-co">' + esc(p.company) + '</span></span>' : '<span class="initials">' + esc(p.name.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2)) + '</span>')) + '</span>'; }).join('') + '</div>' +
         '<div class="row-info"><p>' + esc(TAGS[c.key]) + '</p><strong>' + c.count + ' Honorees</strong></div>' +
         '<a class="row-go" href="' + catUrl(c.key) + '" aria-label="Open ' + esc(c.label) + '">' + ARROW + '</a></div>';
     }).join('');
@@ -318,7 +284,7 @@
   /* ---- hero background: faint grid of cells with shifting digits (very low opacity, pauses off-screen) ---- */
   function heroGrid(id) {
     var cv = $(id); if (!cv || !cv.getContext) return;
-    var ctx = cv.getContext('2d'), hero = cv.parentNode;
+    var ctx = cv.getContext('2d'), hero = cv.parentNode, light = cv.getAttribute('data-tone') === 'light';
     var CELL = 56, DIGITS = ['0', '1', '01', '10', '7', '3', '4', '6', '502', '2026', '00', '11', 'A', 'F', '9'];
     var W = 0, H = 0, cols = 0, rows = 0, active = [], raf = 0, last = 0, visible = true, dpr = 1;
     function rand(a, b) { return a + Math.random() * (b - a); }
@@ -337,7 +303,7 @@
       for (var i = 0; i < n; i++) { spawn(); active[i].age = rand(0, active[i].dur); }
     }
     function grid() {
-      ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1; ctx.beginPath();
+      ctx.strokeStyle = light ? 'rgba(8,21,35,0.07)' : 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1; ctx.beginPath();
       for (var x = 0; x <= cols; x++) { ctx.moveTo(x * CELL + .5, 0); ctx.lineTo(x * CELL + .5, H); }
       for (var y = 0; y <= rows; y++) { ctx.moveTo(0, y * CELL + .5); ctx.lineTo(W, y * CELL + .5); }
       ctx.stroke();
@@ -354,9 +320,9 @@
         if (k.tick >= k.every) { k.tick = 0; k.d = pick(); }
         if (k.age >= k.dur) { active.splice(i, 1); continue; }
         var env = Math.sin(Math.PI * (k.age / k.dur)) * k.a;      /* fade in, fade out */
-        ctx.fillStyle = 'rgba(255,57,36,' + (0.10 * env) + ')';
+        ctx.fillStyle = 'rgba(255,57,36,' + ((light ? 0.07 : 0.10) * env) + ')';
         ctx.fillRect(k.c * CELL + 1, k.r * CELL + 1, CELL - 1, CELL - 1);
-        ctx.fillStyle = 'rgba(252,238,255,' + (0.35 * env) + ')';
+        ctx.fillStyle = light ? 'rgba(255,57,36,' + (0.5 * env) + ')' : 'rgba(252,238,255,' + (0.35 * env) + ')';
         ctx.fillText(k.d, k.c * CELL + CELL / 2, k.r * CELL + CELL / 2);
       }
       while (active.length < target) spawn();
@@ -377,7 +343,7 @@
     }
     raf = requestAnimationFrame(loop);
   }
-  heroGrid('heroBg'); heroGrid('catBg'); heroGrid('rowsBg');  /* about: wipe in from left to right */
+  heroGrid('heroBg'); heroGrid('catBg'); heroGrid('rowsBg'); heroGrid('filmBg'); heroGrid('numBg');  /* about: wipe in from left to right */
   if (cardIO) {
     var wipeIO = new IntersectionObserver(function (en) {
       en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); wipeIO.unobserve(e.target); } });
@@ -467,4 +433,47 @@
   /* iframe auto-height for WP embed */
   function postH() { try { parent.postMessage({ type: 'iframeHeight', height: document.documentElement.scrollHeight }, '*'); } catch (e) {} }
   window.addEventListener('load', postH); window.addEventListener('resize', postH);
+
+  /* ================= 2026 upgrade: shared additions ================= */
+  function escA(s) { return esc(s).replace(/"/g, '&quot;'); }
+
+  /* company logos: if an image fails, fall back to the company name text */
+  function logoFallback(img) {
+    var box = img.closest('[data-co]');
+    if (!box) { img.style.display = 'none'; return; }
+    box.classList.add('logo-failed');
+    img.remove();
+  }
+  root.querySelectorAll('img.co-logo').forEach(function (img) {
+    img.addEventListener('error', function () { logoFallback(img); });
+    if (img.complete && img.naturalWidth === 0) logoFallback(img);
+  });
+
+  /* initials when a portrait is missing */
+  root.querySelectorAll('[data-initials]').forEach(function (box) {
+    var img = box.querySelector('img');
+    function fb() { if (img) img.remove(); if (!box.querySelector('.initials')) { var s = document.createElement('span'); s.className = 'initials'; s.textContent = box.getAttribute('data-initials'); box.appendChild(s); } }
+    if (!img) { fb(); return; }
+    img.addEventListener('error', fb);
+    if (img.complete && img.naturalWidth === 0) fb();
+  });
+
+  /* ---- Homepage film: poster + play button; plays assets/film/film-2026.mp4 once it is added ---- */
+  var film = $('filmPlayer');
+  if (film) (function () {
+    var video = film.querySelector('video'), btn = film.querySelector('.film-play');
+    var src = video && (video.getAttribute('data-src') || '');
+    if (!video || !src) { film.classList.add('film-pending'); return; }
+    if (video.getAttribute('data-ready') !== 'true') { film.classList.add('film-pending'); return; }
+    fetch(src, { method: 'HEAD' }).then(function (r) {
+      if (!r.ok) throw new Error('no film');
+      video.src = src; film.classList.add('film-ready');
+    }).catch(function () { film.classList.add('film-pending'); });
+    btn.addEventListener('click', function () {
+      if (!film.classList.contains('film-ready')) return;
+      film.classList.add('playing'); video.controls = true; video.play();
+    });
+    video.addEventListener('ended', function () { film.classList.remove('playing'); video.controls = false; });
+  })();
+
 })();

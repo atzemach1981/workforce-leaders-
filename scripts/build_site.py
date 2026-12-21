@@ -16,10 +16,10 @@ import argparse, html, json, os, re, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATS = [
-    ('global', 'Global Workforce & Contingent Leaders'),
-    ('aiops', 'AI & People Operations'),
-    ('rising', 'Rising Stars & Disruptors'),
-    ('watchlist', 'Workforce Leaders Watchlist'),
+    ('global', 'Global Workforce Leaders'),
+    ('contingent', 'Contingent Workforce Leaders'),
+    ('rising', 'Workforce Disruptors & Rising Stars'),
+    ('ai', 'AI Workforce Leaders'),
 ]
 CAT_LABEL = dict(CATS)
 REGIONS = {'global': 'Global', 'israel': 'Israel', 'apac': 'APAC', 'neurope': 'Northern Europe', 'gcc': 'GCC', 'latam': 'Latin America'}
@@ -73,8 +73,8 @@ def header(base):
     <div class="topnav-in">
       <a class="brand" href="{home}" aria-label="Global Workforce Leaders by Papaya Global — home"><span class="brand-in"><img class="bt" src="{base}assets/hero-line-top.svg" alt=""><span class="bp">Global<br>Workforce<br>Leaders</span><img class="bb" src="{base}assets/hero-title-underline.svg" alt=""></span></a>
       <nav class="navlinks" id="navLinks" aria-label="Categories"></nav>
-      <a class="nav-link-ed" href="methodology.html">Methodology</a>
-      <a class="nav-nom" href="index.html#nominate">Nominate for 2027</a>
+      <a class="nav-link-ed" href="{base}methodology.html">Methodology</a>
+      <a class="nav-nom" href="{base}index.html#nominate">Nominate for 2027</a>
       <div class="nav-search"><div class="search-wrap" id="searchWrap">
         <button class="search-btn" id="searchBtn" type="button" aria-label="Search leaders" aria-expanded="false" aria-controls="q">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -123,7 +123,7 @@ def footer(base):
   <footer class="legal">
     <div class="legal-in">
       <div class="legal-brand"><p class="by">Global Workforce Leaders 2026</p><p class="sel">Selected by <b>Papaya Global</b></p></div>
-      <nav class="legal-links" aria-label="Editorial pages"><span>Read</span><a href="methodology.html">Methodology</a><a href="press.html">Press</a><a href="index.html#nominate">Nominate for 2027</a></nav>
+      <nav class="legal-links" aria-label="Editorial pages"><span>Read</span><a href="{base}methodology.html">Methodology</a><a href="{base}press.html">Press</a><a href="{base}index.html#nominate">Nominate for 2027</a></nav>
     </div>
     <p class="legal-note">An editorial selection by Papaya Global. Inclusion reflects a review of public sources. It is not an endorsement by, partnership with, or employment relationship with Papaya Global, and no place on the list can be bought.</p>
   </footer>
@@ -187,6 +187,7 @@ def home_body(base):
   <section class="cats" id="cats" aria-label="Categories"><div class="cats-bg" aria-hidden="true"><canvas class="hero-bg" id="rowsBg"></canvas></div><h2 class="cats-title">Meet the Papaya Global Workforce Leaders</h2><div class="cats-list" id="catsList"></div></section>
 
   <section class="nm-stats" aria-labelledby="nmStatsT">
+    <canvas class="hero-bg" id="numBg" data-tone="light" aria-hidden="true"></canvas>
     <div class="nm-wrap">
       <span class="nm-kicker">By the numbers</span>
       <h2 id="nmStatsT" class="nm-h">The 2026 list at a glance</h2>
@@ -347,21 +348,10 @@ def main():
     # who is on which list
     people, member = {}, {}
 
-    def add(cat, region, lst):
-        for p in lst:
+    for cat, label in CATS:
+        for p in D.get(cat, []):
             people.setdefault(p['id'], p)
-            lab = label_for(cat, region)
-            url = f'category/{cat}.html' + (f'#{region}' if cat == 'aiops' else '')
-            member.setdefault(p['id'], [])
-            if (lab, url) not in member[p['id']]:
-                member[p['id']].append((lab, url))
-
-    def label_for(cat, region):
-        return CAT_LABEL[cat] + (f' — {REGIONS[region]}' if cat == 'aiops' else '')
-    for cat in ('global', 'rising', 'watchlist'):
-        add(cat, None, D.get(cat, []))
-    for region, lst in D.get('aiops', {}).items():
-        add('aiops', region, lst)
+            member.setdefault(p['id'], []).append((label, f'category/{cat}.html'))
 
     ALL_PEOPLE.extend(people.values())
     for pid, p in people.items():

@@ -24,3 +24,6 @@ Static site, no framework. 1 home page, 4 category pages (`category/`), 444 hono
 - 12 people without a photo (initials shown): Louise Dodd, Carrie McDowell, Dikla Yuval, Tammy Sala, Tamim Alkhalifah, Nishidaran Chandran, Moonmoon Varma, Anna Sharkey, Maruf Ahmed, Justin Christian, Ben Thakur, Sanjeev Tirath.
 - Sheet column "to remove (Tab)" flags 77 rows "Yes"; ignored because every list is already 50.
 - Colour direction vs the Papaya palette: undecided (currently the Papaya palette).
+
+## 2026 CMS source (current)
+Data comes from `source/Workforce_Leaders_2026_Website_CMS.xlsx` (200 honorees, 4 categories x 50, evidence trail). Update flow: replace the xlsx (and add photos to `source/Profile Pictures/<Full Name>.jpg`), then `python3 scripts/build_from_cms.py` (needs openpyxl; keeps photos of people still on the list, deletes the rest), then `python3 scripts/build_site.py`. `build_from_final.py` is the old pipeline and is no longer used.

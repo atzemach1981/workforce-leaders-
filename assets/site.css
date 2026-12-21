@@ -825,7 +825,9 @@
 #papaya-lp .face, #papaya-lp .face img { border-radius: 0; }
 
 /* ===== by the numbers + methodology (light variant) ===== */
-#papaya-lp .nm-stats, #papaya-lp .nm-method { background: #FCEEFF; color: var(--ink); padding: 88px 2rem; }
+#papaya-lp .nm-stats, #papaya-lp .nm-method { background: #eceef0; color: var(--ink); padding: 88px 2rem; }
+#papaya-lp .nm-stats { position: relative; overflow: hidden; }
+#papaya-lp .nm-stats .nm-wrap { position: relative; z-index: 1; }
 #papaya-lp .nm-method { background: #fff; padding-top: 72px; }
 #papaya-lp .nm-wrap { max-width: 1208px; margin: 0 auto; }
 #papaya-lp .nm-kicker { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #FF3924; margin-bottom: 14px; }
@@ -842,7 +844,7 @@
 #papaya-lp .nm-method-head p { font-size: 17px; line-height: 1.6; color: #4b5b6b; margin: 0; max-width: 46ch; }
 #papaya-lp .nm-method-head .nm-link { margin-top: 28px; }
 #papaya-lp .nm-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
-#papaya-lp .nm-steps li { display: flex; gap: 20px; align-items: flex-start; background: #FCEEFF; border-radius: 0; padding: 24px 26px; }
+#papaya-lp .nm-steps li { display: flex; gap: 20px; align-items: flex-start; background: #eceef0; border-radius: 0; padding: 24px 26px; }
 #papaya-lp .nm-n { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; }
 #papaya-lp .nm-steps h3 { font-size: 20px; font-weight: 800; letter-spacing: -.015em; color: var(--ink); margin: 0 0 6px; }
 #papaya-lp .nm-steps p { font-size: 15.5px; line-height: 1.55; color: #4b5b6b; margin: 0; }
