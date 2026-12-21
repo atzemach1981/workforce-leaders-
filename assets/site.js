@@ -466,22 +466,15 @@
     if (img.complete && img.naturalWidth === 0) fb();
   });
 
-  /* ---- Homepage film: poster + play button; plays assets/film/film-2026.mp4 once it is added ---- */
+  /* ---- Homepage film: poster + play button; click plays the film inline, in the same frame ---- */
   var film = $('filmPlayer');
   if (film) (function () {
     var video = film.querySelector('video'), btn = film.querySelector('.film-play');
-    var src = video && (video.getAttribute('data-src') || '');
-    if (!video || !src) { film.classList.add('film-pending'); return; }
-    if (video.getAttribute('data-ready') !== 'true') { film.classList.add('film-pending'); return; }
-    fetch(src, { method: 'HEAD' }).then(function (r) {
-      if (!r.ok) throw new Error('no film');
-      video.src = src; film.classList.add('film-ready');
-    }).catch(function () { film.classList.add('film-pending'); });
-    btn.addEventListener('click', function () {
-      if (!film.classList.contains('film-ready')) return;
-      film.classList.add('playing'); video.controls = true; video.play();
-    });
-    video.addEventListener('ended', function () { film.classList.remove('playing'); video.controls = false; });
+    if (!video || !btn) return;
+    function start() { film.classList.add('playing'); video.controls = true; var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+    btn.addEventListener('click', start);
+    film.querySelector('.film-cover').addEventListener('click', start);
+    video.addEventListener('ended', function () { film.classList.remove('playing'); video.controls = false; video.currentTime = 0; });
   })();
 
 })();

@@ -1069,3 +1069,8 @@
 #papaya-lp .lead-film.film-pending .film-soon { display: block; }
 #papaya-lp .lead-film.film-pending .film-play { cursor: default; }
 @media (max-width: 600px) { #papaya-lp .lead-film .film-play { width: 68px; height: 68px; } }
+
+/* film: poster visible, cover clickable, plays inline */
+#papaya-lp .lead-film video { opacity: 1; }
+#papaya-lp .lead-film .film-cover { cursor: pointer; background: linear-gradient(0deg, rgba(24,5,12,.55) 0%, rgba(24,5,12,0) 45%); z-index: 1; }
+#papaya-lp .lead-film .film-play { z-index: 2; cursor: pointer; }

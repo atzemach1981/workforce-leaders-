@@ -183,10 +183,9 @@ def home_body(base):
       </div>
     </div>
     <div class="lead-film" id="filmPlayer">
-      <video data-src="assets/film/film-2026.mp4" playsinline preload="none"></video>
+      <video src="assets/film/film-2026.mp4" poster="assets/film/film-2026-poster.jpg" playsinline preload="metadata"></video>
       <div class="film-cover" aria-hidden="true"><span class="film-tag">The 2026 film</span></div>
       <button class="film-play" type="button" aria-label="Play the 2026 film"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
-      <span class="film-soon">Film coming soon</span>
     </div>
   </section>
 
