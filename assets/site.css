@@ -1087,3 +1087,10 @@
 #papaya-lp .mm-p .initials, #papaya-lp .pf-photo .initials { font-size: clamp(56px, 7vw, 120px); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: #F4FFE0; -webkit-text-fill-color: #F4FFE0; }
 #papaya-lp .face > .initials { font-size: 40px; font-weight: 800; letter-spacing: -.03em; color: #F4FFE0; }
 #papaya-lp .mm .mm-p > .initials { font-size: clamp(40px, 4.5vw, 72px); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: #F4FFE0; -webkit-text-fill-color: #F4FFE0; margin: 0; opacity: 1; }
+
+/* category cards: the one-line description sits right under the title, in every card */
+#papaya-lp .row { grid-template-rows: auto auto auto 1fr auto; }
+#papaya-lp .row-tag { grid-column: 1 / -1; grid-row: 3; margin: 12px 0 0; font-size: clamp(13px, 1.05vw, 16px); line-height: 1.4; color: rgba(255,255,255,.78); opacity: 1; max-width: 34ch; }
+#papaya-lp .row-faces { grid-row: 4; align-self: end; }
+#papaya-lp .row-info { grid-row: 5; }
+#papaya-lp .row.active .row-tag { color: rgba(255,255,255,.9); }

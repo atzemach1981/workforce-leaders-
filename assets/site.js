@@ -231,9 +231,9 @@
   var TAGS = { global: CATINFO.global.tag, contingent: CATINFO.contingent.tag, rising: CATINFO.rising.tag, ai: CATINFO.ai.tag };
   if (rowsEl) {
     rowsEl.innerHTML = categories.map(function (c, i) {
-      return '<div class="row' + (i === 0 ? ' active' : '') + '" data-key="' + c.key + '"><span class="row-n">0' + (i + 1) + '</span><h3 class="row-t">' + esc(c.label) + '</h3>' +
+      return '<div class="row' + (i === 0 ? ' active' : '') + '" data-key="' + c.key + '"><span class="row-n">0' + (i + 1) + '</span><h3 class="row-t">' + esc(c.label) + '</h3><p class="row-tag">' + esc(TAGS[c.key]) + '</p>' +
         '<div class="row-faces">' + faces(c.key).map(function (p) { return '<span class="face">' + (p.photo ? '<img src="' + p.photo + '" alt="" loading="lazy">' : (p.companyLogo ? '<span class="face-logo"><img class="co-logo" src="' + BASE + p.companyLogo + '" alt="' + esc(p.company) + '" loading="lazy"><span class="face-co">' + esc(p.company) + '</span></span>' : '<span class="initials">' + esc(p.name.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2)) + '</span>')) + '</span>'; }).join('') + '</div>' +
-        '<div class="row-info"><p>' + esc(TAGS[c.key]) + '</p><strong>' + c.count + ' Honorees</strong></div>' +
+        '<div class="row-info"><strong>' + c.count + ' Honorees</strong></div>' +
         '<a class="row-go" href="' + catUrl(c.key) + '" aria-label="Open ' + esc(c.label) + '">' + ARROW + '</a></div>';
     }).join('');
     /* digit-grid animation is clipped to the active (gradient) card only */
