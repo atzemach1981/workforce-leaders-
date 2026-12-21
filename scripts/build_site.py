@@ -182,6 +182,12 @@ def home_body(base):
         <a class="hero-btn" href="#cats">View full 2026 list</a>
       </div>
     </div>
+    <div class="lead-film" id="filmPlayer">
+      <video data-src="assets/film/film-2026.mp4" playsinline preload="none"></video>
+      <div class="film-cover" aria-hidden="true"><span class="film-tag">The 2026 film</span></div>
+      <button class="film-play" type="button" aria-label="Play the 2026 film"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+      <span class="film-soon">Film coming soon</span>
+    </div>
   </section>
 
   <section class="cats" id="cats" aria-label="Categories"><div class="cats-bg" aria-hidden="true"><canvas class="hero-bg" id="rowsBg"></canvas></div><h2 class="cats-title">Meet the Papaya Global Workforce Leaders</h2><div class="cats-list" id="catsList"></div></section>

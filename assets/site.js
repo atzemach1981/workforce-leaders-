@@ -34,6 +34,14 @@
   /* ---- flagship company logo strip (home): logos are listed in index.html; the track is duplicated once for a seamless loop ---- */
   var track = $('peopleTrack');
   if (track && !track.dataset.looped) { track.innerHTML += track.innerHTML; track.dataset.looped = '1'; track.querySelectorAll('img').forEach(function (im, i) { if (i >= track.children.length / 2) im.alt = ''; }); }
+  /* pause the logo strip while the pointer (or a finger / keyboard focus) is on it */
+  if (track) {
+    var stripEl = track.closest('.logo-strip') || track.parentNode;
+    var pause = function () { track.classList.add('is-paused'); }, play = function () { track.classList.remove('is-paused'); };
+    stripEl.addEventListener('mouseenter', pause); stripEl.addEventListener('mouseleave', play);
+    stripEl.addEventListener('focusin', pause); stripEl.addEventListener('focusout', play);
+    stripEl.addEventListener('touchstart', pause, { passive: true }); stripEl.addEventListener('touchend', play);
+  }
 
   var bm = $('bigMark');
   if (bm) { if ('IntersectionObserver' in window) new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { bm.classList.add('in'); o.disconnect(); } }, { threshold: .35 }).observe(bm); else bm.classList.add('in'); }
