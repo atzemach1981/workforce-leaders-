@@ -1155,3 +1155,8 @@ body { overflow-x: hidden; }
 @media (min-width: 1101px) {
   #papaya-lp .face { width: 168px; height: 224px; }
 }
+
+/* logo strip (2026 final list): optical size tweaks, all logos are rendered white */
+#papaya-lp .logo-huggingface img { max-height: 44px; }
+#papaya-lp .logo-figma img, #papaya-lp .logo-suno img { max-height: 40px; }
+#papaya-lp .logo-datadog img { max-height: 38px; }

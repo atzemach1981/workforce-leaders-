@@ -90,6 +90,21 @@ def head(title, desc, base, page, site_url, path, image=None):
 '''
 
 
+STRIP_LOGOS = [  # display order, from assets/logos/strip/ORDER.txt (all rendered white by CSS)
+    ('openai.svg', 'OpenAI'), ('databricks.svg', 'Databricks'), ('spotify.svg', 'Spotify'), ('clay.png', 'Clay'),
+    ('snowflake.svg', 'Snowflake'), ('waymo.svg', 'Waymo'), ('paloalto.svg', 'Palo Alto Networks'), ('cohere.svg', 'Cohere'),
+    ('atlassian.svg', 'Atlassian'), ('runway.png', 'Runway'), ('huggingface.svg', 'Hugging Face'), ('scaleai.png', 'Scale AI'),
+    ('coreweave.svg', 'CoreWeave'), ('twilio.svg', 'Twilio'), ('cloudera.svg', 'Cloudera'), ('figma.svg', 'Figma'),
+    ('notion.svg', 'Notion'), ('suno.svg', 'Suno'), ('nvidia.svg', 'NVIDIA'), ('anthropic.svg', 'Anthropic'),
+    ('canva.svg', 'Canva'), ('anduril.svg', 'Anduril Industries'), ('datadog.png', 'Datadog'), ('synthesia.svg', 'Synthesia'),
+    ('servicenow.svg', 'ServiceNow'),
+]
+
+
+def strip_logos():
+    return ''.join(f'<span class="logo-item logo-{f.rsplit(".", 1)[0]}"><img src="assets/logos/strip/{f}?v={ver("logos/strip/" + f)}" alt="{e(a)}" loading="lazy" decoding="async"></span>' for f, a in STRIP_LOGOS)
+
+
 def header(base):
     home = '/'
     mcats = ''.join(f'<a href="/category/{k}">{e(l)}</a>' for k, l in CATS)
@@ -201,7 +216,7 @@ def home_body(base):
   </section>
 
   <section class="people logo-strip" aria-label="Companies represented on the 2026 list">
-    <div class="people-track logo-track" id="peopleTrack"><span class="logo-item logo-openai"><img src="assets/logos/strip/openai.svg" alt="OpenAI" loading="lazy" decoding="async"></span><span class="logo-item logo-databricks"><img src="assets/logos/strip/databricks.svg" alt="Databricks" loading="lazy" decoding="async"></span><span class="logo-item logo-spotify"><img src="assets/logos/strip/spotify.svg" alt="Spotify" loading="lazy" decoding="async"></span><span class="logo-item logo-apple"><img src="assets/logos/strip/apple.svg" alt="Apple" loading="lazy" decoding="async"></span><span class="logo-item logo-amazon"><img src="assets/logos/strip/amazon.svg" alt="Amazon" loading="lazy" decoding="async"></span><span class="logo-item logo-asml"><img src="assets/logos/strip/asml.svg" alt="ASML" loading="lazy" decoding="async"></span><span class="logo-item logo-snowflake"><img src="assets/logos/strip/snowflake.svg" alt="Snowflake" loading="lazy" decoding="async"></span><span class="logo-item logo-waymo"><img src="assets/logos/strip/waymo.svg" alt="Waymo" loading="lazy" decoding="async"></span><span class="logo-item logo-paloalto"><img src="assets/logos/strip/paloalto.svg" alt="Palo Alto Networks" loading="lazy" decoding="async"></span><span class="logo-item logo-micron"><img src="assets/logos/strip/micron.svg" alt="Micron" loading="lazy" decoding="async"></span><span class="logo-item logo-adyen"><img src="assets/logos/strip/adyen.svg" alt="Adyen" loading="lazy" decoding="async"></span><span class="logo-item logo-atlassian"><img src="assets/logos/strip/atlassian.svg" alt="Atlassian" loading="lazy" decoding="async"></span><span class="logo-item logo-runway"><img src="assets/logos/strip/runway.png" alt="Runway" loading="lazy" decoding="async"></span><span class="logo-item logo-verizon"><img src="assets/logos/strip/verizon.svg" alt="Verizon" loading="lazy" decoding="async"></span><span class="logo-item logo-nokia"><img src="assets/logos/strip/nokia.svg" alt="Nokia" loading="lazy" decoding="async"></span><span class="logo-item logo-robinhood"><img src="assets/logos/strip/robinhood.svg" alt="Robinhood" loading="lazy" decoding="async"></span><span class="logo-item logo-intuit"><img src="assets/logos/strip/intuit.svg" alt="Intuit" loading="lazy" decoding="async"></span><span class="logo-item logo-twilio"><img src="assets/logos/strip/twilio.svg" alt="Twilio" loading="lazy" decoding="async"></span><span class="logo-item logo-cloudera"><img src="assets/logos/strip/cloudera.svg" alt="Cloudera" loading="lazy" decoding="async"></span><span class="logo-item logo-schneider"><img src="assets/logos/strip/schneider.svg" alt="Schneider Electric" loading="lazy" decoding="async"></span><span class="logo-item logo-google"><img src="assets/logos/strip/google.svg" alt="Google" loading="lazy" decoding="async"></span><span class="logo-item logo-microsoft"><img src="assets/logos/strip/microsoft.svg" alt="Microsoft" loading="lazy" decoding="async"></span><span class="logo-item logo-meta"><img src="assets/logos/strip/meta.svg" alt="Meta" loading="lazy" decoding="async"></span><span class="logo-item logo-nvidia"><img src="assets/logos/strip/nvidia.svg" alt="NVIDIA" loading="lazy" decoding="async"></span><span class="logo-item logo-stripe"><img src="assets/logos/strip/stripe.svg" alt="Stripe" loading="lazy" decoding="async"></span><span class="logo-item logo-anthropic"><img src="assets/logos/strip/anthropic.svg" alt="Anthropic" loading="lazy" decoding="async"></span><span class="logo-item logo-netflix"><img src="assets/logos/strip/netflix.svg" alt="Netflix" loading="lazy" decoding="async"></span><span class="logo-item logo-cisco"><img src="assets/logos/strip/cisco.svg" alt="Cisco" loading="lazy" decoding="async"></span><span class="logo-item logo-sap"><img src="assets/logos/strip/sap.svg" alt="SAP" loading="lazy" decoding="async"></span><span class="logo-item logo-ibm"><img src="assets/logos/strip/ibm.svg" alt="IBM" loading="lazy" decoding="async"></span><span class="logo-item logo-siemens"><img src="assets/logos/strip/siemens.svg" alt="Siemens" loading="lazy" decoding="async"></span><span class="logo-item logo-servicenow"><img src="assets/logos/strip/servicenow.svg" alt="ServiceNow" loading="lazy" decoding="async"></span></div>
+    <div class="people-track logo-track" id="peopleTrack">@@LOGOS@@</div>
   </section>
 
   <section class="lead">
@@ -250,7 +265,7 @@ def home_body(base):
       </ol>
     </div>
   </section>
-''').replace('@@LT@@', ver('hero-line-top.svg')).replace('@@UL@@', ver('hero-title-underline.svg'))
+''').replace('@@LOGOS@@', strip_logos()).replace('@@LT@@', ver('hero-line-top.svg')).replace('@@UL@@', ver('hero-title-underline.svg'))
 
 
 def cat_body(base):
