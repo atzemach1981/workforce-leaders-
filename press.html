@@ -23,7 +23,7 @@
       <a class="brand" href="/" aria-label="Global Workforce Leaders, Selected by Papaya Global, home"><span class="brand-in"><img class="bt" src="assets/hero-line-top.svg" alt=""><span class="bp">Global<br>Workforce<br>Leaders</span><img class="bb" src="assets/hero-title-underline.svg" alt=""></span></a>
       <nav class="navlinks" id="navLinks" aria-label="Categories"></nav>
       <a class="nav-link-ed" href="/methodology">Methodology</a>
-      <a class="nav-nom" href="/#nominate">Nominate for 2027</a>
+      <!--nom-off:<a class="nav-nom" href="/#nominate">Nominate for 2027</a>:nom-off-->
       <div class="nav-search"><div class="search-wrap" id="searchWrap">
         <button class="search-btn" id="searchBtn" type="button" aria-label="Search leaders" aria-expanded="false" aria-controls="q">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -115,43 +115,18 @@
 
     </div>
   </section>
-
-  <section class="nominate" id="nominate" aria-labelledby="nomTitle">
-    <div class="nom-in">
-      <div class="nom-copy">
-        <h2 id="nomTitle">Nominate for <em>2027</em></h2>
-        <p>Know someone shaping how global teams hire, pay and grow? Tell us who they are and why, and share one piece of public evidence. Nominations for the 2027 list are reviewed against the same published criteria.</p>
-      </div>
-      <form class="nom-form" id="nomForm" novalidate>
-        <h3>Who are you nominating?</h3>
-        <div><label for="nf1">Nominee name</label><input id="nf1" name="nominee_name" type="text" required autocomplete="off"></div>
-        <div><label for="nf2">Job title <i>(optional)</i></label><input id="nf2" name="nominee_title" type="text" autocomplete="off"></div>
-        <div><label for="nf3">Company <i>(optional)</i></label><input id="nf3" name="nominee_company" type="text" autocomplete="off"></div>
-        <div><label for="nf4">LinkedIn URL</label><input id="nf4" name="nominee_linkedin" type="url" required placeholder="https://www.linkedin.com/in/..." autocomplete="off"></div>
-        <div class="full"><label for="nf5">Category</label><select id="nf5" name="nominee_category" required><option value="">Select a category</option><option>Global Workforce Leaders</option><option>Contingent Workforce Leaders</option><option>Workforce Disruptors &amp; Rising Stars</option><option>AI Workforce Leaders</option><option>Not sure</option></select></div>
-        <div class="full"><label for="nf6">Why should they be on the list?</label><textarea id="nf6" name="nominee_reason" required></textarea></div>
-        <h3>About you</h3>
-        <div><label for="nf7">Your name</label><input id="nf7" name="your_name" type="text" required autocomplete="name"></div>
-        <div><label for="nf8">Work email</label><input id="nf8" name="email" type="email" required autocomplete="email"></div>
-        <div class="full"><label for="nf9">Your company <i>(optional)</i></label><input id="nf9" name="company" type="text" autocomplete="organization"></div>
-        <div class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-        <label class="full chk"><input type="checkbox" name="consent" required><span>I agree that Papaya Global may store the details above to review this nomination and contact me about it.</span></label>
-        <div class="full nom-submit"><button class="btn-primary" id="nomSubmit" type="submit">Submit nomination</button><span class="nom-msg" id="nomMsg" role="status" aria-live="polite"></span></div>
-        <div class="nom-done" role="status"><strong>Thank you.</strong><p>Your nomination is in. We will review it for the 2027 list.</p></div>
-      </form>
-    </div>
-  </section>
+<!--nomform-off-->
   <footer class="legal">
     <div class="legal-in">
       <div class="legal-brand"><p class="by">Global Workforce Leaders 2026</p><p class="sel">Selected by <b>Papaya Global</b></p></div>
-      <nav class="legal-links" aria-label="Editorial pages"><span>Read</span><a href="/methodology">Methodology</a><a href="/press">Press</a><a href="/#nominate">Nominate for 2027</a></nav>
+      <nav class="legal-links" aria-label="Editorial pages"><span>Read</span><a href="/methodology">Methodology</a><a href="/press">Press</a><!--nom-off:<a href="/#nominate">Nominate for 2027</a>:nom-off--></nav>
     </div>
     <p class="legal-note">An editorial selection by Papaya Global. Inclusion reflects a review of public sources. It is not an endorsement by, partnership with, or employment relationship with Papaya Global, and no place on the list can be bought.</p>
   </footer>
 </div>
 
 <script src="assets/leaders.js?v=07b670e2"></script>
-<script src="assets/nominate-config.js?v=3b9a4d81"></script>
+<!--nom-off:<script src="assets/nominate-config.js?v=3b9a4d81"></script>:nom-off-->
 <script>window.PAGE = {"type": "editorial", "base": ""};</script>
 <script src="assets/site.js?v=a4aabc56"></script>
 </body>

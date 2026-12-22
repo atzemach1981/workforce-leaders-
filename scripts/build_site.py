@@ -26,6 +26,26 @@ REGIONS = {'global': 'Global', 'israel': 'Israel', 'apac': 'APAC', 'neurope': 'N
 SITE = 'Global Workforce Leaders 2026, Selected by Papaya Global'
 e = html.escape
 
+# The "Nominate for 2027" form and every CTA that leads to it. Set to True to bring them back, then rebuild.
+NOMINATE_ENABLED = False
+NOM_ON = re.compile(r'<!--nom-->(.*?)<!--/nom-->', re.S)
+NOM_OFF = re.compile(r'<!--nom-off:(.*?):nom-off-->', re.S)
+
+
+def nom_cta(markup):
+    """CTA markup that is only shown while NOMINATE_ENABLED."""
+    return markup if NOMINATE_ENABLED else ''
+
+
+def toggle_static(path):
+    """methodology.html / press.html are hand-maintained: their nominate CTAs sit between <!--nom--> markers."""
+    t = open(path, encoding='utf-8').read()
+    t = re.sub(r'<!--nomform-off-->|<!--nomform-->.*?<!--/nomform-->', lambda m: ('<!--nomform-->' + nominate() + '<!--/nomform-->') if NOMINATE_ENABLED else '<!--nomform-off-->', t, flags=re.S)
+    t = NOM_OFF.sub(lambda m: '<!--nom-->' + m.group(1) + '<!--/nom-->', t)
+    if not NOMINATE_ENABLED:
+        t = NOM_ON.sub(lambda m: '<!--nom-off:' + m.group(1) + ':nom-off-->', t)
+    open(path, 'w', encoding='utf-8').write(t)
+
 
 def load():
     s = open(os.path.join(ROOT, 'assets/leaders.js'), encoding='utf-8').read()
@@ -79,7 +99,7 @@ def header(base):
       <a class="brand" href="{home}" aria-label="Global Workforce Leaders by Papaya Global — home"><span class="brand-in"><img class="bt" src="{base}assets/hero-line-top.svg?v={ver('hero-line-top.svg')}" alt=""><span class="bp">Global<br>Workforce<br>Leaders</span><img class="bb" src="{base}assets/hero-title-underline.svg?v={ver('hero-title-underline.svg')}" alt=""></span></a>
       <nav class="navlinks" id="navLinks" aria-label="Categories"></nav>
       <a class="nav-link-ed" href="/methodology">Methodology</a>
-      <a class="nav-nom" href="/#nominate">Nominate for 2027</a>
+      {nom_cta('<a class="nav-nom" href="/#nominate">Nominate for 2027</a>')}
       <div class="nav-search"><div class="search-wrap" id="searchWrap">
         <button class="search-btn" id="searchBtn" type="button" aria-label="Search leaders" aria-expanded="false" aria-controls="q">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -100,7 +120,7 @@ def header(base):
     <span class="mnav-h">More</span>
     <a href="/methodology">Methodology</a>
     <a href="/press">Press</a>
-    <a class="mnav-nom" href="/#nominate">Nominate for 2027</a>
+    {nom_cta('<a class="mnav-nom" href="/#nominate">Nominate for 2027</a>')}
   </aside>
 '''
 
@@ -133,14 +153,14 @@ def footer(base):
   <footer class="legal">
     <div class="legal-in">
       <div class="legal-brand"><p class="by">Global Workforce Leaders 2026</p><p class="sel">Selected by <b>Papaya Global</b></p></div>
-      <nav class="legal-links" aria-label="Editorial pages"><span>Read</span><a href="/methodology">Methodology</a><a href="/press">Press</a><a href="/#nominate">Nominate for 2027</a></nav>
+      <nav class="legal-links" aria-label="Editorial pages"><span>Read</span><a href="/methodology">Methodology</a><a href="/press">Press</a>{nom_cta('<a href="/#nominate">Nominate for 2027</a>')}</nav>
     </div>
     <p class="legal-note">An editorial selection by Papaya Global. Inclusion reflects a review of public sources. It is not an endorsement by, partnership with, or employment relationship with Papaya Global, and no place on the list can be bought.</p>
   </footer>
 </div>
 
 <script src="{base}assets/leaders.js?v={ver("leaders.js")}"></script>
-<script src="{base}assets/nominate-config.js?v={ver("nominate-config.js")}"></script>
+{nom_cta('<script src="' + base + 'assets/nominate-config.js?v=' + ver("nominate-config.js") + '"></script>')}
 '''
 
 
@@ -155,7 +175,7 @@ def tail(base, page):
 def page(path, title, desc, body, page_cfg, site_url, image=None):
     base = '../' * path.count('/')
     page_cfg = dict(page_cfg, base=base)
-    out = head(title, desc, base, page_cfg, site_url, path, image) + header(base) + body(base) + nominate() + footer(base) + tail(base, page_cfg)
+    out = head(title, desc, base, page_cfg, site_url, path, image) + header(base) + body(base) + (nominate() if NOMINATE_ENABLED else '') + footer(base) + tail(base, page_cfg)
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, 'w', encoding='utf-8').write(out)
@@ -376,6 +396,8 @@ def main():
         desc = f'{p["name"]}, {role}. ' + (about[:140].rstrip() + ('…' if len(about) > 140 else '') if about else '2026 Global Workforce Leaders honoree.')
         page(f'leader/{pid}.html', ' · '.join(x for x in (p['name'], p.get('company')) if x), desc, profile_body(p, member[pid], sector_mates(p)),
              {'type': 'profile', 'id': pid}, site_url, p.get('photo'))
+    for f in ('methodology.html', 'press.html'):
+        toggle_static(os.path.join(ROOT, f))
     print(f'wrote index.html, {len(CATS)} category pages, {len(people)} leader pages')
 
 
