@@ -15,7 +15,7 @@
 <link rel="icon" href="../assets/favicon.svg?v=226f6ff4" type="image/svg+xml" />
 <link rel="icon" href="../assets/favicon-32.png?v=dc306d45" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=81b5dd9e" />
-<link rel="stylesheet" href="../assets/site.css?v=82d8a2f8" />
+<link rel="stylesheet" href="../assets/site.css?v=33ccc1f3" />
 </head>
 <body>
 <div id="papaya-lp" class="view-cat view-profile">
@@ -32,14 +32,27 @@
         </button>
         <input class="search" id="q" type="search" placeholder="Search by name or company" aria-label="Search leaders by name or company" autocomplete="off" tabindex="-1" />
         </div><div class="search-res" id="searchRes" role="listbox"></div></div>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
     </div>
+
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
+  <div class="mnav-bd" id="mnavBd"></div>
+  <aside class="mnav" id="mnav" aria-label="Menu" aria-hidden="true">
+    <div class="mnav-top"><span>Menu</span><button class="mnav-x" id="mnavX" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+    <div class="mnav-search"><input id="mq" type="search" placeholder="Search by name or company" aria-label="Search leaders by name or company" autocomplete="off"><div class="mnav-res" id="mres"></div></div>
+    <span class="mnav-h">Categories</span>
+    <a href="/category/global">Global Workforce Leaders</a><a href="/category/contingent">Contingent Workforce Leaders</a><a href="/category/rising">Workforce Disruptors &amp; Rising Stars</a><a href="/category/ai">AI Workforce Leaders</a>
+    <span class="mnav-h">More</span>
+    <a href="/methodology">Methodology</a>
+    <a href="/press">Press</a>
+    <a class="mnav-nom" href="/#nominate">Nominate for 2027</a>
+  </aside>
 
   <section class="directory" id="directory">
     <div class="cat-bg" aria-hidden="true"><canvas class="hero-bg" id="catBg"></canvas></div>
     <div class="directory-inner">
-    <nav class="cat-nav" aria-label="Back"><a class="back" href="/category/global">&larr;&nbsp; Global Workforce Leaders honorees</a><a class="back" href="/#cats">All categories</a></nav>
+    <nav class="cat-nav" aria-label="Back"><a class="back" href="/category/global">&larr;&nbsp; Global Workforce Leaders honorees</a></nav>
     <article class="pf">
       <div class="pf-body">
         <h1 class="pf-name">Kate Kemp</h1>
@@ -87,6 +100,6 @@
 <script src="../assets/leaders.js?v=a125a632"></script>
 <script src="../assets/nominate-config.js?v=d7a0a947"></script>
 <script>window.PAGE = {"type": "profile", "id": "kate-kemp", "base": "../"};</script>
-<script src="../assets/site.js?v=ccc1ae29"></script>
+<script src="../assets/site.js?v=16a866ea"></script>
 </body>
 </html>

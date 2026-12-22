@@ -435,6 +435,34 @@
     nf.addEventListener('input', function (e) { e.target.classList.remove('bad'); });
   }
 
+  /* mobile menu: side drawer with search and the four categories */
+  var burger = $('burger'), mnav = $('mnav'), mBd = $('mnavBd'), mq = $('mq'), mres = $('mres');
+  if (burger && mnav) {
+    function setMenu(o) {
+      document.documentElement.classList.toggle('menu-open', o);
+      burger.setAttribute('aria-expanded', o ? 'true' : 'false'); mnav.setAttribute('aria-hidden', o ? 'false' : 'true');
+      if (!o && mq) { mq.value = ''; mres.innerHTML = ''; }
+    }
+    burger.addEventListener('click', function () { setMenu(!document.documentElement.classList.contains('menu-open')); });
+    $('mnavX').addEventListener('click', function () { setMenu(false); burger.focus(); });
+    mBd.addEventListener('click', function () { setMenu(false); });
+    mnav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 800) setMenu(false); });
+    var mTimer;
+    mq.addEventListener('input', function () {
+      var v = this.value; clearTimeout(mTimer);
+      mTimer = setTimeout(function () {
+        var t = v.toLowerCase().trim();
+        if (!t) { mres.innerHTML = ''; return; }
+        var hits = allProfiles().filter(function (p) { return (p.name + ' ' + p.company + ' ' + p.title).toLowerCase().indexOf(t) > -1; });
+        mres.innerHTML = hits.length
+          ? hits.slice(0, 8).map(function (p) { return '<a href="' + leaderUrl(p.id) + '"><strong>' + esc(p.name) + '</strong><span>' + esc([p.title, p.company].filter(Boolean).join(', ')) + '</span></a>'; }).join('') + (hits.length > 8 ? '<p class="sr-more">+ ' + (hits.length - 8) + ' more. Keep typing to narrow down.</p>' : '')
+          : '<p class="sr-empty">No profiles match your search.</p>';
+      }, 120);
+    });
+  }
+
   /* iframe auto-height for WP embed */
   function postH() { try { parent.postMessage({ type: 'iframeHeight', height: document.documentElement.scrollHeight }, '*'); } catch (e) {} }
   window.addEventListener('load', postH); window.addEventListener('resize', postH);

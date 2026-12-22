@@ -1094,3 +1094,38 @@
 #papaya-lp .row-faces { grid-row: 4; align-self: end; }
 #papaya-lp .row-info { grid-row: 5; }
 #papaya-lp .row.active .row-tag { color: rgba(255,255,255,.9); }
+
+/* ===================== mobile: side-drawer menu, honoree page, lead ===================== */
+#papaya-lp .burger, #papaya-lp .mnav, #papaya-lp .mnav-bd { display: none; }
+@media (max-width: 800px) {
+  #papaya-lp .topnav-in { gap: 12px; padding: 0 1.25rem; }
+  #papaya-lp .navlinks, #papaya-lp .nav-link-ed, #papaya-lp .nav-nom, #papaya-lp .nav-search { display: none !important; }
+  #papaya-lp .burger { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; flex: 0 0 40px; width: 40px; height: 40px; margin-left: auto; padding: 0; background: transparent; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; cursor: pointer; }
+  #papaya-lp .burger span { display: block; width: 16px; height: 2px; background: #fff; border-radius: 2px; }
+  #papaya-lp .mnav-bd { display: block; position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.6); opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+  #papaya-lp .mnav { display: block; position: fixed; top: 0; right: 0; bottom: 0; z-index: 100; width: min(88vw, 380px); overflow-y: auto; padding: 0 1.5rem 32px; background: #18050C; border-left: 1px solid var(--line); box-shadow: -30px 0 60px rgba(0,0,0,.5); transform: translateX(100%); visibility: hidden; transition: transform .35s cubic-bezier(.22,.61,.36,1), visibility 0s .35s; }
+  html.menu-open #papaya-lp .mnav-bd { opacity: 1; visibility: visible; transition: opacity .3s; }
+  html.menu-open #papaya-lp .mnav { transform: none; visibility: visible; transition: transform .35s cubic-bezier(.22,.61,.36,1); }
+  html.menu-open, html.menu-open body { overflow: hidden; }
+  #papaya-lp .mnav-top { display: flex; align-items: center; justify-content: space-between; height: 72px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+  #papaya-lp .mnav-x { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: transparent; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; color: #fff; cursor: pointer; }
+  #papaya-lp .mnav-search input { width: 100%; height: 50px; padding: 0 18px; font-family: var(--font); font-size: 16px; color: #fff; background: #2A0A17; border: 1px solid var(--line); border-radius: 999px; }
+  #papaya-lp .mnav-search input:focus { outline: none; border-color: #C9F86F; }
+  #papaya-lp .mnav-search input::placeholder { color: rgba(255,255,255,.5); }
+  #papaya-lp .mnav-res a { display: block; padding: 12px 4px; border-bottom: 1px solid var(--line); color: #fff; }
+  #papaya-lp .mnav-res strong { display: block; font-size: 16px; }
+  #papaya-lp .mnav-res span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--mute); }
+  #papaya-lp .mnav-res p { padding: 12px 4px; font-size: 14px; color: var(--mute); }
+  #papaya-lp .mnav-h { display: block; margin: 26px 0 4px; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #C9F86F; }
+  #papaya-lp .mnav > a { display: block; padding: 15px 0; font-size: 20px; font-weight: 700; letter-spacing: -.01em; color: #fff; border-bottom: 1px solid var(--line); }
+  #papaya-lp .mnav > a:active { color: #C9F86F; }
+  #papaya-lp .mnav > a.mnav-nom { margin-top: 26px; padding: 16px 24px; text-align: center; border: 0; border-radius: 999px; background: #C9F86F; color: #18050C; font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+}
+@media (max-width: 900px) {
+  /* honoree page: photo no longer pushed down over the name */
+  #papaya-lp .pf-photo { position: relative; top: 0 !important; width: 100%; max-width: 420px; justify-self: start; }
+  #papaya-lp .pf-name { font-size: clamp(40px, 12vw, 64px); overflow-wrap: anywhere; }
+  /* home lead: one column */
+  #papaya-lp .lead-inner { grid-template-columns: 1fr; gap: 28px; }
+  #papaya-lp .lead .hero-btn { max-width: 100%; white-space: normal; text-align: center; }
+}

@@ -72,6 +72,7 @@ def head(title, desc, base, page, site_url, path, image=None):
 
 def header(base):
     home = '/'
+    mcats = ''.join(f'<a href="/category/{k}">{e(l)}</a>' for k, l in CATS)
     return f'''
   <header class="topnav">
     <div class="topnav-in">
@@ -85,9 +86,22 @@ def header(base):
         </button>
         <input class="search" id="q" type="search" placeholder="Search by name or company" aria-label="Search leaders by name or company" autocomplete="off" tabindex="-1" />
         </div><div class="search-res" id="searchRes" role="listbox"></div></div>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
     </div>
+
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
+  <div class="mnav-bd" id="mnavBd"></div>
+  <aside class="mnav" id="mnav" aria-label="Menu" aria-hidden="true">
+    <div class="mnav-top"><span>Menu</span><button class="mnav-x" id="mnavX" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+    <div class="mnav-search"><input id="mq" type="search" placeholder="Search by name or company" aria-label="Search leaders by name or company" autocomplete="off"><div class="mnav-res" id="mres"></div></div>
+    <span class="mnav-h">Categories</span>
+    {mcats}
+    <span class="mnav-h">More</span>
+    <a href="/methodology">Methodology</a>
+    <a href="/press">Press</a>
+    <a class="mnav-nom" href="/#nominate">Nominate for 2027</a>
+  </aside>
 '''
 
 
@@ -310,7 +324,7 @@ def profile_body(p, memberships, mates=()):
   <section class="directory" id="directory">
     <div class="cat-bg" aria-hidden="true"><canvas class="hero-bg" id="catBg"></canvas></div>
     <div class="directory-inner">
-    <nav class="cat-nav" aria-label="Back"><a class="back" href="{first[1]}">&larr;&nbsp; {e(p.get('sector') or first[0])} honorees</a><a class="back" href="/#cats">All categories</a></nav>
+    <nav class="cat-nav" aria-label="Back"><a class="back" href="{first[1]}">&larr;&nbsp; {e(p.get('sector') or first[0])} honorees</a></nav>
     <article class="pf">
       <div class="pf-body">
         <h1 class="pf-name">{e(p["name"])}</h1>
