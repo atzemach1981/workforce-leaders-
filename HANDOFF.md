@@ -14,10 +14,10 @@ Static site, no framework. 1 home page, 4 category pages (`category/`), 200 hono
 | `assets/film/` | The 2026 film and its poster frame (home page). |
 | `assets/favicon*`, `assets/apple-touch-icon.png` | Tab icons. |
 | `assets/nominate-config.js` | HubSpot `portalId` / `formId` for the Nominate for 2027 form (connected to the Papaya HubSpot form). |
-| `source/` | Private inputs, never committed: `Workforce_Leaders_2026_Website_CMS.xlsx` (has emails and CRM data: do not share) and `Profile Pictures/`. |
-| `scripts/` | `build_from_cms.py` (xlsx -> `assets/leaders.js`, links photos), `build_site.py` (pages). |
+| `source/` | Private inputs, never committed: `Workforce_Leaders_2026_Final_200.xlsx` (has emails and CRM data: do not share) and `Profile Pictures/`. |
+| `scripts/` | `build_from_final.py` (xlsx -> `assets/leaders.js`, links photos), `build_site.py` (pages). |
 
 ## Update flow
 1. Update the xlsx in `source/` and/or photos in `assets/people/`.
-2. `python3 scripts/build_from_cms.py` (needs `pip install openpyxl`), then `python3 scripts/build_site.py` (add `--site-url https://<final-address>` once the domain is live, for share previews).
+2. `python3 scripts/build_from_final.py` (needs `pip install openpyxl`), then `python3 scripts/build_site.py` (add `--site-url https://<final-address>` once the domain is live, for share previews).
 3. Commit and push, then copy `index.html`, `methodology.html`, `press.html`, `category/`, `leader/`, `assets/` into `public/` of the Lovable repo `global-workforce-honor-roll` and push there.

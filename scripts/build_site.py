@@ -5,7 +5,7 @@
   category/<key>.html           one page per category (4)
   leader/<id>.html              one page per honoree
 
-Run after scripts/build_from_cms.py (which rebuilds assets/leaders.js):
+Run after scripts/build_from_final.py (which rebuilds assets/leaders.js):
   python3 scripts/build_site.py [--site-url https://example.com/workforce-leaders]
 
 --site-url (no trailing slash) makes canonical and og:image URLs absolute, which
