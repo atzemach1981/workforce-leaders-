@@ -1129,3 +1129,7 @@
   #papaya-lp .lead-inner { grid-template-columns: 1fr; gap: 28px; }
   #papaya-lp .lead .hero-btn { max-width: 100%; white-space: normal; text-align: center; }
 }
+
+/* full bleed: no default browser margin around the page */
+html, body { margin: 0; padding: 0; background: #18050C; }
+body { overflow-x: hidden; }
